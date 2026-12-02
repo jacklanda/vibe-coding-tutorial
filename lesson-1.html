@@ -1,0 +1,815 @@
+<title>第一课 · 看见可能</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="氛围编程第 1 节逐字教案：破冰、概念、演示、TRAE 安装与第一句 Prompt、贪吃蛇实战、Git 底线。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f1f2f3; --surface:#ffffff; --surface-2:#f7f8f8;
+  --ink:#14171c; --ink-2:#4d545f; --ink-3:#79818d; --line:#dcdfdf;
+  --accent:#2f56e0; --accent-soft:#e7ecfd; --on-accent:#fff;
+  --green:#0d7d63; --green-soft:#e4f3ee;
+  --amber:#a8620e; --amber-soft:#fbf0df;
+  --red:#b23b3b; --red-soft:#fbeaea;
+  --shadow:0 1px 2px rgba(20,23,28,.04), 0 12px 32px -18px rgba(20,23,28,.25);
+  --serif:"Noto Serif SC","Songti SC",STSong,serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --grotesk:"Space Grotesk","Noto Sans SC",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1116; --surface:#161a21; --surface-2:#1b2028;
+    --ink:#e9ebef; --ink-2:#a8afba; --ink-3:#7f8792; --line:#272d36;
+    --accent:#8ea6ff; --accent-soft:#1b2340; --on-accent:#0e1116;
+    --green:#4fc3a6; --green-soft:#12261f;
+    --amber:#dda45f; --amber-soft:#261c10;
+    --red:#f08a8a; --red-soft:#2a1414;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 18px 40px -22px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1116; --surface:#161a21; --surface-2:#1b2028;
+  --ink:#e9ebef; --ink-2:#a8afba; --ink-3:#7f8792; --line:#272d36;
+  --accent:#8ea6ff; --accent-soft:#1b2340; --on-accent:#0e1116;
+  --green:#4fc3a6; --green-soft:#12261f;
+  --amber:#dda45f; --amber-soft:#261c10;
+  --red:#f08a8a; --red-soft:#2a1414;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 18px 40px -22px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:960px;margin-inline:auto}
+
+.crumb{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--ink-3);padding-top:22px}
+.crumb a{color:var(--ink-2);text-decoration:none}
+.crumb a:hover{color:var(--accent)}
+.crumb span{color:var(--ink-3)}
+
+header.top{padding-block:14px 22px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.eyebrow i{width:8px;height:8px;border-radius:2px;background:var(--accent);display:inline-block}
+h1{font-family:var(--serif);font-size:clamp(2.1rem,5.5vw,3.4rem);line-height:1.1;letter-spacing:-.02em;margin:.22em 0 .18em;text-wrap:balance}
+.top .lead{color:var(--ink-2);max-width:44em;margin:0;font-size:15.5px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.fact{font-family:var(--mono);font-size:12px;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.fact b{color:var(--ink);font-weight:500}
+
+nav.timeline{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-top:18px}
+.tl-inner{display:flex;gap:4px;overflow-x:auto;padding-block:9px;scrollbar-width:none}
+.tl-inner::-webkit-scrollbar{display:none}
+.tl-inner a{flex:0 0 auto;font-family:var(--mono);font-size:11.5px;color:var(--ink-2);text-decoration:none;padding:4px 9px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.tl-inner a:hover{background:var(--surface);border-color:var(--line)}
+.tl-inner a.on{background:var(--accent-soft);color:var(--ink);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+
+section.seg{padding-block:30px;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+.seg-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.seg-time{font-family:var(--grotesk);font-weight:700;font-size:clamp(1.7rem,3.6vw,2.4rem);color:var(--accent);letter-spacing:-.02em;line-height:1}
+.seg-dur{font-family:var(--mono);font-size:12px;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+.seg-head h2{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,1.75rem);margin:0;letter-spacing:-.01em;line-height:1.3;text-wrap:balance;flex:1 1 100%}
+.seg-goal{color:var(--ink-2);font-size:14.5px;margin:.2em 0 16px;max-width:46em}
+
+.block{margin:16px 0}
+.callout{border-left:3px solid var(--line);background:var(--surface-2);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;font-size:14.5px;color:var(--ink-2)}
+.callout b{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-family:var(--mono);font-weight:500;margin-bottom:4px;color:var(--ink-3)}
+.callout p{margin:.2em 0}
+.callout ul,.callout ol{margin:.2em 0;padding-left:1.2em}
+.callout li{margin:.2em 0}
+.callout.say{border-left-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.callout.say b{color:var(--accent)}
+.callout.say p{font-family:var(--serif);font-size:15.5px;line-height:1.8}
+.callout.do{border-left-color:var(--line);background:var(--surface)}
+.callout.check{border-left-color:var(--green);background:var(--green-soft)}
+.callout.check b{color:var(--green)}
+.callout.risk{border-left-color:var(--amber);background:var(--amber-soft)}
+.callout.risk b{color:var(--amber)}
+.callout.warn{border-left-color:var(--red);background:var(--red-soft)}
+.callout.warn b{color:var(--red)}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-family:var(--mono);font-weight:500;padding:0 10px 8px 0}
+td{padding:9px 10px 9px 0;border-top:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+td:first-child{color:var(--ink);white-space:nowrap}
+.table-scroll{overflow-x:auto}
+
+.prompt{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0;overflow:hidden}
+.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:var(--surface-2);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.prompt pre{margin:0;padding:14px 16px;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:13px;line-height:1.75;color:var(--ink);background:var(--surface)}
+.copy{border:1px solid var(--line);background:var(--surface);border-radius:6px;font-size:11px;padding:2px 9px;color:var(--ink-3);cursor:pointer;white-space:nowrap}
+.copy:hover{color:var(--ink)}
+
+ol.steps{list-style:none;margin:16px 0;padding:0;counter-reset:step}
+ol.steps>li{position:relative;padding:0 0 22px 46px;counter-increment:step}
+ol.steps>li::before{content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--grotesk);font-weight:700;font-size:14px;display:grid;place-items:center}
+ol.steps>li::after{content:"";position:absolute;left:14.5px;top:34px;bottom:4px;width:1px;background:var(--line)}
+ol.steps>li:last-child{padding-bottom:0}
+ol.steps>li:last-child::after{display:none}
+ol.steps h3{font-size:16px;margin:.1em 0 .3em;line-height:1.5}
+ol.steps p{margin:.2em 0;font-size:14.5px;color:var(--ink-2)}
+ol.steps ul{margin:.3em 0;padding-left:1.1em;font-size:14px;color:var(--ink-2)}
+ol.steps li li{margin:.15em 0}
+
+kbd{font-family:var(--mono);font-size:12px;background:var(--surface-2);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--ink)}
+code{font-family:var(--mono);font-size:.92em;background:var(--surface-2);border-radius:4px;padding:1px 5px;color:var(--ink)}
+
+.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);margin:14px 0}
+.shot img{display:block;width:100%;height:auto}
+.shot-ph{padding:26px 18px;text-align:center;background:
+  repeating-linear-gradient(135deg, transparent 0 10px, color-mix(in srgb,var(--ink) 3%,transparent) 10px 20px);
+  color:var(--ink-3);font-size:13px;line-height:1.7}
+.shot-ph b{display:block;color:var(--ink-2);font-size:12px;font-family:var(--mono);letter-spacing:.04em;margin-bottom:4px}
+.shot.has-img .shot-ph{display:none}
+.shot figcaption{padding:9px 14px;font-size:12.5px;color:var(--ink-3);border-top:1px solid var(--line)}
+
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.duo .shot{margin:0}
+.sub-h{font-family:var(--serif);font-size:clamp(1.15rem,2.2vw,1.4rem);margin:30px 0 4px;letter-spacing:-.01em;line-height:1.4;text-wrap:balance}
+@media (max-width:680px){.duo{grid-template-columns:1fr}}
+
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 16px;min-width:0}
+.card h4{margin:0 0 6px;font-size:14.5px}
+.card p,.card ul{margin:0;font-size:13.5px;color:var(--ink-2)}
+.card ul{padding-left:1.1em}
+@media (max-width:680px){.cards{grid-template-columns:1fr}}
+
+.checklist{list-style:none;padding:0;margin:12px 0}
+.checklist li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink-2)}
+.checklist li::before{content:"";flex:0 0 16px;height:16px;border:1.5px solid var(--ink-3);border-radius:4px;margin-top:4px}
+
+details{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 14px;margin:8px 0}
+details summary{cursor:pointer;padding:11px 0;font-size:14.5px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--ink-3);font-family:var(--mono)}
+details[open] summary::after{content:"–"}
+details .d-body{padding:0 0 12px;font-size:14px;color:var(--ink-2)}
+details .d-body p{margin:.2em 0}
+
+footer{padding-block:30px 46px;color:var(--ink-3);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
+footer a{color:var(--ink-2);text-decoration:none}
+footer a:hover{color:var(--accent)}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);background:var(--ink);color:var(--bg);font-size:13px;padding:8px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:70}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media print{
+  nav.timeline,.toast,footer{display:none}
+  body{background:#fff;color:#000}
+  section.seg{break-inside:avoid-page}
+  a{color:#000}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth}
+</style>
+
+<div class="wrap">
+  <div class="crumb">
+    <a href="course-syllabus.html">← 课程大纲</a><span>/</span><span>第 1 节</span>
+  </div>
+
+  <header class="top">
+    <div class="eyebrow"><i></i>第 14 周 · 周一 14:00–15:40 · 2 学时</div>
+    <h1>看见可能</h1>
+    <p class="lead">这一节课不要求你写任何代码，只要求你做两件事：<b>相信这件事你能做</b>，以及<b>亲手做出第一个能跑的东西</b>。下课铃响时，每个人电脑里都应该有一只自己能玩的贪吃蛇。</p>
+    <div class="facts">
+      <span class="fact"><b>8</b> 个环节</span>
+      <span class="fact"><b>100</b> 分钟</span>
+      <span class="fact"><b>1</b> 个可玩产出</span>
+      <span class="fact"><b>3</b> 个选题方向</span>
+      <span class="fact">B11-301 · 重庆</span>
+    </div>
+  </header>
+
+  <nav class="timeline" aria-label="课堂时间轴">
+    <div class="wrap tl-inner">
+      <a href="#prep">课前</a>
+      <a href="#s-ice">14:00 破冰</a>
+      <a href="#s-concept">14:08 概念</a>
+      <a href="#s-demo">14:20 演示</a>
+      <a href="#s-theory">14:35 原理</a>
+      <a href="#s-trae">14:45 TRAE</a>
+      <a href="#s-snake">15:05 贪吃蛇</a>
+      <a href="#s-git">15:20 工程底线</a>
+      <a href="#s-wrap">15:30 收尾</a>
+      <a href="#s-cards">操作卡</a>
+      <a href="#s-fire">应急</a>
+      <a href="#s-shots">截图清单</a>
+    </div>
+  </nav>
+
+  <!-- 0 课前 -->
+  <section class="seg" id="prep">
+    <div class="seg-head">
+      <span class="seg-time">课前</span><span class="seg-dur">T-1 天</span>
+      <h2>先把「装软件」这件事从课上挪走</h2>
+    </div>
+    <p class="seg-goal">30 个人在教室里同时下载、安装、登录、找回验证码，是第一节翻车的头号原因。安装必须布置成课前任务，课上只做验收和演示。</p>
+
+    <div class="cards">
+      <div class="card">
+        <h4>学生课前清单</h4>
+        <ul>
+          <li>笔记本电脑（macOS / Windows 均可）+ 电源</li>
+          <li>手机（收验证码）+ 可用的校园网或热点</li>
+          <li>安装好 TRAE，并能登录进欢迎页</li>
+          <li>安装好 Git：终端输入 <code>git --version</code> 有输出</li>
+          <li>建好空文件夹 <code>vibe-day1</code>（路径不要有中文和空格）</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>教师课前清单</h4>
+        <ul>
+          <li>U 盘 / 内网共享：macOS 与 Windows 安装包各一份</li>
+          <li>备用热点、备用演示机、离线 Demo（录屏兜底）</li>
+          <li>白板笔、12 张空白卡片、计时器</li>
+          <li>提前 30 分钟到场测投屏、测网络、测登录</li>
+          <li>把本页投影出来，学生跟着步骤走</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <b>必须提前处理</b>
+      <p>国内网络环境下，官网下载、账号登录、模型调用都可能出问题。<b>提前一天在群里发安装包和图文步骤</b>，并让每人回复一句「已装好 / 卡在哪」。课上只处理不超过 3 个遗留问题。</p>
+    </div>
+  </section>
+
+  <!-- 1 破冰 -->
+  <section class="seg" id="s-ice">
+    <div class="seg-head">
+      <span class="seg-time">14:00</span><span class="seg-dur">8′</span>
+      <h2>破冰：脑内 App 拍卖会</h2>
+    </div>
+    <p class="seg-goal">目的不是听点子多好，而是让每个人意识到：<b>我脑子里其实早就有想做的软件</b>，只是一直觉得「做不了」。</p>
+
+    <div class="callout say">
+      <b>讲师说</b>
+      <p>“先不问大家会不会编程。问一个问题：你手机里，有没有一个『要是有就好了』的 App？哪怕只是一个奇怪的小想法——比如提醒你几点该去食堂、帮你把实验报告排版、记录你养的多肉什么时候浇水。想到了的举手。”</p>
+    </div>
+
+    <ol class="steps">
+      <li><h3>举手投票（1 分钟）</h3><p>看到举手面，随机点 3 位同学，每人 20 秒说一个点子，老师把关键词写在白板左侧。</p></li>
+      <li><h3>现场追问（3 分钟）</h3><p>每个点子只追问两句：“给谁用？”“他现在是怎么解决的？”——这两问就是后面「一句话 PRD」的预演。</p></li>
+      <li><h3>立个彩蛋（1 分钟）</h3><p>把白板拍张照：“这张照片我会留到第 16 周。到时候我们看看，谁的点子真的被做出来了。”</p></li>
+    </ol>
+
+    <div class="callout check">
+      <b>检查点</b>
+      <p>白板上至少有 3 个关键词，且每个都写了「给谁」。没有的话，说明追问没做够，别急着往下走。</p>
+    </div>
+  </section>
+
+  <!-- 2 概念 -->
+  <section class="seg" id="s-concept">
+    <div class="seg-head">
+      <span class="seg-time">14:08</span><span class="seg-dur">12′</span>
+      <h2>概念：从 LLM 到 Coding Agent</h2>
+    </div>
+    <p class="seg-goal">学生已经上过语言模型和智能体的课，这里不是从零讲 AI，而是把前面学的三块拼起来：模型会推理、智能体会用工具、Coding Agent 会写代码。</p>
+
+    <div class="callout say">
+      <b>讲师说</b>
+      <p>“第 8 周你们知道了大模型怎么预测下一个词；第 10 周知道了智能体会调工具、有记忆；今天把它们合在一起：一个会读写文件、会跑命令、会看报错、会自己改的智能体——这就是 Coding Agent。你负责说要什么，它负责动手，你负责验收。”</p>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>阶段</th><th>人做什么</th><th>AI 做什么</th><th>门槛</th></tr></thead>
+        <tbody>
+          <tr><td>传统编程</td><td>逐行写代码</td><td>无</td><td>语法、框架、调试全要会</td></tr>
+          <tr><td>低代码 / 拖拽</td><td>拼积木</td><td>提供组件</td><td>会配置，但受平台限制</td></tr>
+          <tr><td>代码补全（Copilot 式）</td><td>写主体，接受补全</td><td>猜下一行</td><td>仍要会写</td></tr>
+          <tr><td>Coding Agent（本课）</td><td>描述、验收、决策</td><td>读文件、写代码、跑命令、看报错、迭代</td><td>会描述问题、会判断结果</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <b>来历，一句话讲清</b>
+      <p>2025 年 2 月，Andrej Karpathy 在社交平台上用 “vibe coding” 描述这种「几乎不碰键盘、全靠对 AI 说话来编程」的方式。后来 Google、微软都把它写进了官方指南，定义大同小异：<b>用自然语言表达意图，由 AI 生成和修改代码，人通过运行结果来判断下一步。</b></p>
+    </div>
+
+    <div class="callout warn">
+      <b>三条铁律（写在黑板右上角，整节课不擦）</b>
+      <p>① AI 写的代码，你必须<b>跑一遍</b>；② 你必须能<b>让 AI 解释</b>它在做什么；③ 一次只改<b>一件事</b>，改完立刻验证。</p>
+    </div>
+  </section>
+
+  <!-- 3 演示 -->
+  <section class="seg" id="s-demo">
+    <div class="seg-head">
+      <span class="seg-time">14:20</span><span class="seg-dur">15′</span>
+      <h2>三案例现场演示：先看见，再相信</h2>
+    </div>
+    <p class="seg-goal">三段演示，每段 5 分钟，节奏是「先给结果，再回头讲怎么做的」。演示时不要切窗口，让学生看着你从一句话到一个能跑的页面。</p>
+
+    <ol class="steps">
+      <li>
+        <h3>案例一：3 分钟做出贪吃蛇（5′）</h3>
+        <p>提前开好空文件夹，现场输入 Prompt，等生成、点运行、按方向键吃掉第一个食物。中间故意不解释，让「这么快」的冲击先发生。</p>
+        <div class="callout risk"><b>翻车预案</b><p>生成慢就切到提前录好的 40 秒屏幕录制，继续说；不要在现场等转圈。</p></div>
+      </li>
+      <li>
+        <h3>案例二：电商内容工作台（5′）</h3>
+        <p>展示多页面结构与一次真实的 AI 文案生成：上传商品图 → 填卖点 → 点生成 → 出文案。重点说一句：“这不是玩具，这是运营每天真的在干的活。”</p>
+      </li>
+      <li>
+        <h3>案例三：一句话做个人主页并上线（5′）</h3>
+        <p>生成 → 部署 → 用手机扫码打开。让学生看到「公网链接」这四个字长什么样，为第 2 节的部署埋钩子。</p>
+      </li>
+    </ol>
+
+    <div class="callout check">
+      <b>检查点</b>
+      <p>每段演示结束停 10 秒，问一句「如果是你，下一步会怎么改？」——至少听到 2 个不同的答案再继续。</p>
+    </div>
+  </section>
+
+  <!-- 4 原理 -->
+  <section class="seg" id="s-theory">
+    <div class="seg-head">
+      <span class="seg-time">14:35</span><span class="seg-dur">10′</span>
+      <h2>原理：上下文、幻觉与验证闭环</h2>
+    </div>
+    <p class="seg-goal">不讲 Transformer，只讲三件学生马上会用到的机制。</p>
+
+    <div class="cards">
+      <div class="card">
+        <h4>① 上下文（Context）</h4>
+        <p>AI 只能看见你给它的东西：当前文件、打开的文件、你贴的报错。它看不见你脑子里的需求，也看不见你没说出口的约束。所以 Prompt 要写清「给谁、做什么、不要什么」。</p>
+      </div>
+      <div class="card">
+        <h4>② 幻觉（Hallucination）</h4>
+        <p>它会自信地编造不存在的函数、不存在的配置项。<b>判断标准只有一个：跑起来没有。</b>跑不起来就把报错原样贴回去，不要自己猜。</p>
+      </div>
+      <div class="card">
+        <h4>③ 闭环（Loop）</h4>
+        <p>描述 → 生成 → 运行 → 观察 → 再描述。每一轮只改一件事，改完立刻跑。这个循环转得越快，你学得越快。</p>
+      </div>
+      <div class="card">
+        <h4>④ 边界（Limit）</h4>
+        <p>它擅长有明确验收标准的小任务，不擅长替你做产品决策。它不知道你的用户是谁，也不知道什么值得做——这两件事永远是你的。</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>板书：一句话记住</b>
+      <p><b>AI 负责「怎么做」，你负责「做什么」和「算不算做对了」。</b></p>
+    </div>
+  </section>
+
+  <!-- 5 TRAE -->
+  <section class="seg" id="s-trae">
+    <div class="seg-head">
+      <span class="seg-time">14:45</span><span class="seg-dur">20′</span>
+      <h2>TRAE 上手四步：从下载到第一句 Prompt</h2>
+    </div>
+    <p class="seg-goal">安装是课前任务，课上只验收 + 演示。四步走完，每个人电脑上都要有一个能对话、能生成文件的 TRAE 工作区。</p>
+
+    <ol class="steps">
+      <li>
+        <h3>下载（课前完成，课上 1 分钟过一遍）</h3>
+        <ul>
+          <li>国内网络访问 <code>trae.com.cn</code>；国际网络可用 <code>trae.ai</code>。课堂统一国内版，避免下载和登录卡住。</li>
+          <li>点「下载」，页面一般会自动识别系统；macOS 注意区分 Apple 芯片与 Intel，Windows 选 x64。</li>
+          <li>安装包几百 MB，教室网络慢就课前用 U 盘 / 内网共享分发。</li>
+        </ul>
+        <figure class="shot">
+          <img src="assets/trae/step-01-download.png" alt="TRAE 官网首页与下载按钮" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+          <div class="shot-ph"><b>截图位 · step-01-download.png</b>拍官网首页，重点是「下载」按钮和系统识别提示</div>
+          <figcaption>学生要看到的：下载入口在哪、页面认没认对系统。</figcaption>
+        </figure>
+      </li>
+      <li>
+        <h3>安装</h3>
+        <ul>
+          <li><b>macOS</b>：双击 <code>.dmg</code>，把 TRAE 拖进「应用程序」。首次打开若提示「无法验证开发者」，到「系统设置 → 隐私与安全性 → 仍要打开」。</li>
+          <li><b>Windows</b>：双击 <code>.exe</code>，一路下一步，默认路径即可；SmartScreen 拦就点「更多信息 → 仍要运行」。</li>
+          <li>首次启动会请求文件夹与通知权限，全部允许。</li>
+        </ul>
+        <figure class="shot">
+          <img src="assets/trae/step-02-install.png" alt="TRAE 安装过程" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+          <div class="shot-ph"><b>截图位 · step-02-install.png</b>macOS 拖入 Applications，或 Windows 安装向导</div>
+          <figcaption>这一步学生最容易卡在系统安全提示上，演示一次「仍要打开」。</figcaption>
+        </figure>
+      </li>
+      <li>
+        <h3>登录</h3>
+        <ul>
+          <li>国内版手机号 + 验证码最快；也可邮箱或第三方登录。</li>
+          <li>国内版和国际版账号不通用，别在两个站点之间来回切。</li>
+          <li>出现套餐选择时选免费版即可，本课不需要付费功能。</li>
+        </ul>
+        <figure class="shot">
+          <img src="assets/trae/step-03-login.png" alt="TRAE 首次启动时的账号类型选择界面" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+          <div class="shot-ph"><b>截图位 · step-03-login.png</b>登录页，标出手机号 / 邮箱入口</div>
+          <figcaption>首次启动先选账号类型：课堂统一选「个人用户」，企业用户需要管理员开通。</figcaption>
+        </figure>
+      </li>
+      <li>
+        <h3>新建项目 + 第一句 Prompt</h3>
+        <ul>
+          <li>打开文件夹：<code>文件 → 打开文件夹</code>，选中课前建好的空文件夹 <code>vibe-day1</code>。路径不要有中文和空格。</li>
+          <li>提示「是否信任此文件夹」选信任；左侧资源管理器应该是空的。</li>
+          <li>打开右侧 AI 面板，模型保持默认，把下面这段 Prompt 贴进去。</li>
+        </ul>
+        <div class="prompt">
+          <div class="prompt-head"><span>Prompt 1 · 第一条指令（贪吃蛇）</span><button class="copy" data-copy>复制</button></div>
+<pre>在这个空文件夹里创建一个单文件 index.html，用 Canvas 实现贪吃蛇小游戏：
+1. 方向键控制移动，吃到食物加 1 分；
+2. 撞墙或撞到自己就游戏结束；
+3. 有「重新开始」按钮；
+4. 界面简洁，蛇和食物颜色区分明显；
+5. 代码加中文注释，不引入任何外部依赖。</pre>
+        </div>
+        <figure class="shot">
+          <img src="assets/trae/step-04-prompt.png" alt="TRAE 中粘贴第一句 Prompt 并生成文件" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+          <div class="shot-ph"><b>截图位 · step-04-prompt.png</b>AI 面板 + 文件树出现 index.html</div>
+          <figcaption>让学生看清：生成之后要点「应用」，文件才会真的落到磁盘上。</figcaption>
+        </figure>
+        <div class="callout check">
+          <b>检查点</b>
+          <p>左侧出现 <code>index.html</code>；右键「在浏览器打开」或点内置预览，能看到紫色/绿色方块和「重新开始」。全班举手确认一次。</p>
+        </div>
+      </li>
+    </ol>
+
+    <h3 style="margin-top:26px;font-size:16px">这一步最容易出的 6 个问题</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>现象</th><th>最可能的原因</th><th>30 秒解决</th></tr></thead>
+        <tbody>
+          <tr><td>官网打不开 / 下载极慢</td><td>网络或镜像问题</td><td>切热点；用课前准备的 U 盘安装包</td></tr>
+          <tr><td>macOS 提示「无法验证开发者」</td><td>系统安全策略</td><td>系统设置 → 隐私与安全性 → 仍要打开</td></tr>
+          <tr><td>登录收不到验证码</td><td>短信通道 / 站点选错</td><td>换邮箱登录；确认是国内版还是国际版</td></tr>
+          <tr><td>AI 一直转圈 / 报错</td><td>网络或额度</td><td>新建会话；切换可用模型；换账号</td></tr>
+          <tr><td>生成完但文件没出现</td><td>没有点「应用」</td><td>点应用；确认打开的是 vibe-day1 文件夹</td></tr>
+          <tr><td>预览 404 / 白屏</td><td>入口文件或路径不对</td><td>确认文件名是 index.html；用浏览器直接打开</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6 贪吃蛇 -->
+  <section class="seg" id="s-snake">
+    <div class="seg-head">
+      <span class="seg-time">15:05</span><span class="seg-dur">15′</span>
+      <h2>全场实战：从抄一遍到改一处</h2>
+    </div>
+    <p class="seg-goal">先保证每个人都能跑通，再逼每个人改一处。改，是这一节真正的分水岭——跑通只是复制，改动才是开始。</p>
+
+    <div class="callout say">
+      <b>讲师说</b>
+      <p>“现在所有人做同一件事：把刚才那段 Prompt 贴进你自己的 TRAE，跑起来。跑通之后，每人必须改一处——换颜色、加音效、让蛇加速、把食物换成你喜欢的 emoji，都行。改完举手，我来看。”</p>
+    </div>
+
+    <div class="prompt">
+      <div class="prompt-head"><span>Prompt 2 · 改样式（不动逻辑）</span><button class="copy" data-copy>复制</button></div>
+<pre>只改样式，不要动游戏逻辑：蛇身改成从深到浅的渐变色，食物换成 🍎，
+背景加一层很淡的网格，分数用大号字体显示在左上角。</pre>
+    </div>
+
+    <div class="prompt">
+      <div class="prompt-head"><span>Prompt 3 · 加机制</span><button class="copy" data-copy>复制</button></div>
+<pre>加一个速度机制：每得 5 分，蛇的移动速度加快 10%，最快不超过初始速度的 2 倍。
+改完告诉我你改了哪几行、为什么这样改。</pre>
+    </div>
+
+    <figure class="shot">
+      <img src="assets/trae/step-05-run.png" alt="贪吃蛇运行画面：深色棋盘、蛇、食物与分数" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+      <div class="shot-ph"><b>截图位 · step-05-run.png</b>游戏跑起来的画面：蛇、食物、分数</div>
+      <figcaption>示例运行画面。学生做到这一步的标准只有一条：方向键能控制，吃到食物分数会加。</figcaption>
+    </figure>
+
+    <div class="callout check">
+      <b>验收标准（四条全过才算完成）</b>
+      <p>① 能玩；② 计分正确；③ 能重开；④ 至少有一处是你自己提出并改成功的。</p>
+    </div>
+
+    <div class="callout risk">
+      <b>巡场策略</b>
+      <p>先在教室走一圈看屏幕，把「卡住的人」按同一类问题归堆：没装好、没登录、没打开文件夹、不会预览。集中讲一次，比一个一个修快得多。助教守后排，专治环境问题。</p>
+    </div>
+  </section>
+
+    <h3 class="sub-h" id="s-polish">打磨：从「能跑」到「想玩」的三轮</h3>
+    <p class="seg-goal">跑通只是及格线。真正让人觉得「这是我做的」的，是接下来这三轮。每一轮只改一件事，改完立刻跑一遍、看一眼、commit 一次。</p>
+
+    <div class="duo">
+      <figure class="shot">
+        <img src="assets/trae/step-07-before.png" alt="第一版贪吃蛇：黑底白方块" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+        <div class="shot-ph"><b>截图位 · step-07-before.png</b>第一版：黑底、白方块、默认字体</div>
+        <figcaption>第一版长这样：能玩，但没人想玩第二遍。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/trae/step-08-after.png" alt="打磨后的贪吃蛇：渐变蛇身、发光食物、网格背景" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+        <div class="shot-ph"><b>截图位 · step-08-after.png</b>三轮之后：渐变、圆角、光晕、网格</div>
+        <figcaption>同一份逻辑，三轮之后：渐变蛇身、圆角、带光晕的食物、淡网格、大号分数。</figcaption>
+      </figure>
+    </div>
+
+    <div class="prompt">
+      <div class="prompt-head"><span>第一轮 · 视觉（只改样式，不动逻辑）</span><button class="copy" data-copy>复制</button></div>
+<pre>只改样式，不要动游戏逻辑：
+1. 蛇身改成从深到浅的渐变色，蛇头最亮；
+2. 食物换成带一点光晕的红色圆点；
+3. 背景加一层很淡的网格；
+4. 分数用大号字体放在左上角。
+改完告诉我你改了哪几行。</pre>
+    </div>
+
+    <div class="prompt">
+      <div class="prompt-head"><span>第二轮 · 手感（加规则）</span><button class="copy" data-copy>复制</button></div>
+<pre>加三个手感改动：
+1. 每得 5 分，移动速度加快 10%，最快不超过初始速度的 2 倍；
+2. 吃到食物时画面轻微闪一下；
+3. 空格键暂停/继续。
+不要动已有的碰撞和计分逻辑。</pre>
+    </div>
+
+    <div class="prompt">
+      <div class="prompt-head"><span>第三轮 · 完成度（手机能用）</span><button class="copy" data-copy>复制</button></div>
+<pre>让它在手机上也能玩：
+1. 画布随屏幕宽度等比缩放，不出现滚动条；
+2. 支持手指滑动控制方向；
+3. 最高分存进 localStorage，刷新不丢。
+先说明你打算怎么改，再动手。</pre>
+    </div>
+
+    <div class="callout check">
+      <b>三轮之后的验收</b>
+      <p>① 电脑和手机都能玩；② 速度会变、能暂停；③ 最高分刷新后还在；④ 三次 commit，每条说明写清楚改了什么。</p>
+    </div>
+
+    <div class="callout risk">
+      <b>打磨时最容易翻的车</b>
+      <p>一次让 AI 改五件事——它改坏了你也定位不到是哪一件。三步走：先视觉、再规则、最后适配；每轮结束都跑一遍，跑通再进下一轮。</p>
+    </div>
+
+    <h3 class="sub-h" id="s-debug">调试：白屏不等于世界末日</h3>
+    <p class="seg-goal">学生看到白屏的第一反应是「全删了重来」。这一节要建立另一套反射：先看报错，再问 AI，只改最小的一处。</p>
+
+    <figure class="shot">
+      <img src="assets/trae/step-09-console.png" alt="Chrome 控制台里的红色报错：Cannot read properties of null" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+      <div class="shot-ph"><b>截图位 · step-09-console.png</b>F12 → Console，第一条红色报错</div>
+      <figcaption>真实的白屏现场：页面什么都不显示，Console 第一条红字写着 <code>Cannot read properties of null (reading 'getContext')</code>，还标了行号 <code>index.html:8</code>。</figcaption>
+    </figure>
+
+    <div class="callout">
+      <b>这条报错在说什么</b>
+      <p><code>getContext</code> 是画布对象的方法。报错说「你在一个 <code>null</code> 上调用它」——也就是没找到画布。最常见的原因：<code>id</code> 写错，或者 <code>script</code> 跑在元素出现之前。修法通常只有一行：把脚本放到 <code>&lt;/body&gt;</code> 前，或者给 script 加 <code>defer</code>。</p>
+    </div>
+
+    <h3 style="font-size:15px;margin:20px 0 6px">五步法：从白屏到修好</h3>
+    <ol class="steps">
+      <li><h3>先描述现象，不猜原因</h3><p>「页面一片空白」「按钮点了没反应」「样式全乱了」，一句话说清看到什么。</p></li>
+      <li><h3>按 F12，打开 Console</h3><p>只看第一条红色报错。后面的多半是它引发的连锁反应，先修第一条。</p></li>
+      <li><h3>截图 + 完整报错 + 一句目标，一起发给 AI</h3><p>不要只发一句「报错了」。信息越全，AI 给的最小修改越准。</p></li>
+      <li><h3>只接受最小修改，改完立刻刷新</h3><p>AI 要是说「我重写了整个文件」，先让它停，改成「只改出错的那几行」。</p></li>
+      <li><h3>修好就 commit，并记进翻车博物馆</h3><p>这条坑以后还会遇到，记下来就是你的经验值。</p></li>
+    </ol>
+
+    <div class="prompt">
+      <div class="prompt-head"><span>报错求助 · 可直接复制的模板</span><button class="copy" data-copy>复制</button></div>
+<pre>我的目标是让贪吃蛇正常跑起来。
+页面现在的现象：一片空白，什么都不显示。
+Console 第一条红色报错是：
+Uncaught TypeError: Cannot read properties of null (reading 'getContext')
+    at index.html:8:20
+请先解释这条报错在说什么，再给最小修改方案，不要重写整个文件。</pre>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Console 里看到</th><th>大概率原因</th><th>最小修法</th></tr></thead>
+        <tbody>
+          <tr><td>Cannot read properties of null</td><td>元素没找到：id 写错，或脚本跑在元素之前</td><td>脚本移到 body 末尾，或加 defer</td></tr>
+          <tr><td>xxx is not defined</td><td>函数名或变量名拼错，或者忘了引入</td><td>对照定义改名字；确认文件被引用</td></tr>
+          <tr><td>Unexpected token</td><td>少了括号、引号或逗号</td><td>看报错行号，补上符号</td></tr>
+          <tr><td>404 (Not Found)</td><td>路径错、文件名大小写不一致</td><td>确认文件名与引用完全一致</td></tr>
+          <tr><td>端口被占用</td><td>上一次的本地服务没关</td><td>换一个端口，或关掉旧进程</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <b>课堂上只强调一句话</b>
+      <p>报错是 AI 最好的输入。你把红字原样贴给它，比你自己盯着屏幕猜十分钟有用得多。</p>
+    </div>
+
+  <!-- 7 Git -->
+  <section class="seg" id="s-git">    <div class="seg-head">
+      <span class="seg-time">15:20</span><span class="seg-dur">10′</span>
+      <h2>工程底线：让 AI 解释，让 Git 存档</h2>
+    </div>
+    <p class="seg-goal">这一节只教两个动作，但它们是后面项目交付「仓库 + 提交记录」的起点。</p>
+
+    <div class="cards">
+      <div class="card">
+        <h4>动作一：让 AI 解释代码</h4>
+        <p>贴这句话：“先别改代码，用生活类比解释这个文件里每个函数在做什么，指出最可能出问题的一处。”</p>
+      </div>
+      <div class="card">
+        <h4>动作二：打第一个存档点</h4>
+        <p>打开 TRAE 内置终端（<kbd>Ctrl</kbd> + <kbd>`</kbd>），依次执行下面三条命令。</p>
+      </div>
+    </div>
+
+    <div class="prompt">
+      <div class="prompt-head"><span>终端 · 第一个 commit</span><button class="copy" data-copy>复制</button></div>
+<pre>git init
+git add .
+git commit -m "feat: 第一个贪吃蛇"</pre>
+    </div>
+
+    <div class="callout">
+      <b>讲清三个词</b>
+      <p><b>init</b>：把这个文件夹变成 Git 仓库，多出一个 <code>.git</code> 隐藏目录。<b>add</b>：把当前改动放进待提交区。<b>commit</b>：打一个存档点，以后随时能回到这里。<code>git log --oneline</code> 能看到刚才那条记录。</p>
+    </div>
+
+    <figure class="shot">
+      <img src="assets/trae/step-06-git.png" alt="终端里执行 git log --oneline 后显示第一条提交" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+      <div class="shot-ph"><b>截图位 · step-06-git.png</b>终端里的 git log --oneline 输出</div>
+      <figcaption>第一条提交长这样：一行哈希、一个分支名、一句说明。以后每完成一个小功能，就再打一个这样的存档点。</figcaption>
+    </figure>
+
+    <div class="callout warn">
+      <b>常见卡点</b>
+      <p>Windows 没装 Git 会提示命令不存在——课前装好 Git for Windows；首次 commit 可能要求配置用户名邮箱，按提示填即可；报 <code>not a git repository</code> 说明终端不在项目目录，先 <code>cd</code> 到 <code>vibe-day1</code>。</p>
+    </div>
+  </section>
+
+  <!-- 8 收尾 -->
+  <section class="seg" id="s-wrap">
+    <div class="seg-head">
+      <span class="seg-time">15:30</span><span class="seg-dur">10′</span>
+      <h2>收尾：把点子变成作业</h2>
+    </div>
+    <p class="seg-goal">下课前必须留下三样东西：一个能玩的作品、一次 commit、三个选题方向。</p>
+
+    <div class="callout say">
+      <b>讲师说</b>
+      <p>“今天你们已经证明了：不用会写代码，也能做出东西。但下一节课我们要做的是‘别人能用的东西’。所以课后作业不是写代码，是想清楚三件事——你想做什么、给谁用、它需要哪种 AI 能力。”</p>
+    </div>
+
+    <h3 style="font-size:15px;margin:18px 0 6px">作业模板（群公告直接发）</h3>
+    <div class="prompt">
+      <div class="prompt-head"><span>选题卡 · 每人 3 条</span><button class="copy" data-copy>复制</button></div>
+<pre>1. 我想做一个【什么】，
+   给【谁】用，
+   解决【什么痛】。
+   它需要【文本 / 图片 / 语音 / 工具调用】能力。</pre>
+    </div>
+
+    <div class="callout">
+      <b>给三个种子，防止全班想不出来</b>
+      <p>① 帮我整理实验报告格式的小工具；② 社团活动报名 + 自动生成海报；③ 把错题拍照整理成复习清单的智能体。</p>
+    </div>
+
+    <div class="callout check">
+      <b>下课检查（30 秒/人）</b>
+      <p>电脑上有能玩的贪吃蛇；终端 <code>git log</code> 有一条记录；群里提交了 3 条选题。三项齐了才放人。</p>
+    </div>
+  </section>
+
+  <!-- 9 操作卡 -->
+  <section class="seg" id="s-cards">
+    <div class="seg-head">
+      <span class="seg-time">附</span><span class="seg-dur">可打印</span>
+      <h2>学生操作卡：照着做就不会掉队</h2>
+    </div>
+    <ul class="checklist">
+      <li>打开 TRAE，确认右上角显示已登录</li>
+      <li>文件 → 打开文件夹 → 选择 <code>vibe-day1</code> → 信任</li>
+      <li>打开 AI 面板，粘贴 Prompt 1，发送</li>
+      <li>点「应用」，确认左侧出现 <code>index.html</code></li>
+      <li>右键文件 →「在浏览器打开」，方向键能控制蛇</li>
+      <li>用 Prompt 2 改样式，跑一遍看变化</li>
+      <li>用 Prompt 3 加速度机制，跑一遍看变化</li>
+      <li>让 AI 解释一遍代码，自己能说出「哪个函数管移动」</li>
+      <li>终端执行 <code>git init</code> → <code>add</code> → <code>commit</code></li>
+      <li>群里交 3 条选题，每条写清「给谁、解决什么」</li>
+    </ul>
+  </section>
+
+  <!-- 10 应急 -->
+  <section class="seg" id="s-fire">
+    <div class="seg-head">
+      <span class="seg-time">附</span><span class="seg-dur">讲师用</span>
+      <h2>应急手册：课上翻车怎么办</h2>
+    </div>
+
+    <details><summary>大屏演示时 AI 卡住不动</summary><div class="d-body"><p>不解释、不等待，直接切录屏：“网络有点慢，我们先看刚才录好的。”录屏要提前准备好，每段不超过 60 秒。</p></div></details>
+    <details><summary>一半学生没装好 TRAE</summary><div class="d-body"><p>立刻改成分组：装好的两人一组先做，没装好的跟助教去后排集中处理。课堂主线不等人，但要给后面的人补一个 5 分钟的快速通道。</p></div></details>
+    <details><summary>学生电脑是 Windows 且没有 Git</summary><div class="d-body"><p>先跳过 commit，改用「复制整个文件夹并改名为 备份-日期」作为临时存档；课后补装 Git，下节课补交 commit 截图。</p></div></details>
+    <details><summary>有人已经会编程，觉得太慢</summary><div class="d-body"><p>给他加码：把贪吃蛇改成双人对战，或者用 Prompt 3 的机制做难度曲线，并在下课前 3 分钟上台演示 30 秒。让快的人成为助教。</p></div></details>
+    <details><summary>时间超了，贪吃蛇没做完</summary><div class="d-body"><p>砍掉 Git 环节，改成课后作业，把「交 commit 截图」写进群公告。宁可少讲一个知识点，也不要让大家带着半成品下课。</p></div></details>
+    <details><summary>有人问「这和前端课有什么区别」</summary><div class="d-body"><p>一句话：“前端课教你为什么这样写；这节课教你怎么在 10 分钟内让一个想法跑起来，并且知道它为什么能跑。”</p></div></details>
+  </section>
+
+  <!-- 11 截图清单 -->
+  <section class="seg" id="s-shots">
+    <div class="seg-head">
+      <span class="seg-time">附</span><span class="seg-dur">素材</span>
+      <h2>截图清单：拍什么、存哪、叫什么</h2>
+    </div>
+    <p class="seg-goal">页面里的截图位会自动加载 <code>assets/trae/</code> 下的同名文件；把图放进去，刷新页面就能看到。建议统一宽度 1440px、PNG 格式、不超过 800KB。</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>文件名</th><th>拍什么</th><th>画面重点</th></tr></thead>
+        <tbody>
+          <tr><td>step-01-download.png</td><td>TRAE 官网首页</td><td>下载按钮、系统识别提示</td></tr>
+          <tr><td>step-02-install.png</td><td>安装过程</td><td>macOS 拖入 Applications / Windows 向导</td></tr>
+          <tr><td>step-03-login.png</td><td>登录界面</td><td>手机号与邮箱入口</td></tr>
+          <tr><td>step-04-prompt.png</td><td>AI 面板 + 文件树</td><td>Prompt 内容、生成出的 index.html</td></tr>
+          <tr><td>step-05-run.png</td><td>贪吃蛇运行画面</td><td>游戏画面与分数（可选）</td></tr>
+          <tr><td>step-06-git.png</td><td>终端 git log</td><td>第一条 commit 记录（可选）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <b>拍摄小技巧</b>
+      <p>关掉无关窗口和通知；用系统截图（macOS <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>4</kbd>，Windows <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>）；避免拍到个人信息和手机号；同一批图保持同样的缩放比例。</p>
+    </div>
+  </section>
+</div>
+
+<footer class="wrap">
+  <span><a href="course-syllabus.html">← 返回课程大纲</a> · 第 1 节逐字教案</span>
+  <span>第 14 周 · 2 学时 · 配套 Easy-Vibe Stage 0</span>
+</footer>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // 复制按钮
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-copy]");
+    if(!btn) return;
+    var box = btn.closest(".prompt");
+    if(!box) return;
+    var text = box.querySelector("pre").innerText;
+    copy(text);
+  });
+
+  function copy(text){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand("copy"); }catch(err){}
+      document.body.removeChild(ta);
+      toast();
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(toast, fallback);
+    } else fallback();
+  }
+
+  var timer;
+  function toast(){
+    var t = document.getElementById("toast");
+    t.classList.add("on");
+    clearTimeout(timer);
+    timer = setTimeout(function(){ t.classList.remove("on"); }, 1500);
+  }
+
+  // 滚动高亮
+  var links = Array.prototype.slice.call(document.querySelectorAll(".tl-inner a"));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var i = sections.indexOf(en.target);
+        if(i < 0) return;
+        links.forEach(function(l){ l.classList.remove("on"); });
+        links[i].classList.add("on");
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach(function(s){ if(s) io.observe(s); });
+  }
+})();
+</script>

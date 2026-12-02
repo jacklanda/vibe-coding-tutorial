@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# 第三方教程仓库（体积大，不随课程发布）
+easy-vibe/
+vibe-vibe/
+
+# 本地文件
+.DS_Store
+*.dmg
+课程实践分组.png
+/《通用人工智能创新实践课》教学大纲.pdf

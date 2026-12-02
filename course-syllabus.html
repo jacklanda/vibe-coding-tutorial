@@ -1,0 +1,879 @@
+<title>氛围编程四堂课</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="可实时编辑、可放映的 Vibe Coding 四节课课程大纲：时间轴、评分表、Prompt 工具箱与避坑清单。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f1f2f3;
+  --surface:#ffffff;
+  --surface-2:#f7f8f8;
+  --ink:#14171c;
+  --ink-2:#4d545f;
+  --ink-3:#79818d;
+  --line:#dcdfdf;
+  --accent:#2f56e0;
+  --accent-soft:#e7ecfd;
+  --on-accent:#ffffff;
+  --lesson-1:#2f56e0;
+  --lesson-2:#0d7d63;
+  --lesson-3:#a8620e;
+  --lesson-4:#8b3f96;
+  --k-talk:#8a929e;
+  --k-demo:#b06a12;
+  --k-handson:#2f56e0;
+  --k-team:#0d7d63;
+  --k-review:#8b3f96;
+  --danger:#b23b3b;
+  --shadow:0 1px 2px rgba(20,23,28,.04), 0 12px 32px -18px rgba(20,23,28,.25);
+  --serif:"Noto Serif SC","Songti SC",STSong,serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --grotesk:"Space Grotesk","Noto Sans SC",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1116;
+    --surface:#161a21;
+    --surface-2:#1b2028;
+    --ink:#e9ebef;
+    --ink-2:#a8afba;
+    --ink-3:#7f8792;
+    --line:#272d36;
+    --accent:#8ea6ff;
+    --accent-soft:#1b2340;
+    --on-accent:#0e1116;
+    --lesson-1:#8ea6ff;
+    --lesson-2:#4fc3a6;
+    --lesson-3:#dda45f;
+    --lesson-4:#c98fd4;
+    --k-talk:#8b93a0;
+    --k-demo:#d9a05b;
+    --k-handson:#8ea6ff;
+    --k-team:#4fc3a6;
+    --k-review:#c98fd4;
+    --danger:#f08a8a;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 18px 40px -22px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1116;
+  --surface:#161a21;
+  --surface-2:#1b2028;
+  --ink:#e9ebef;
+  --ink-2:#a8afba;
+  --ink-3:#7f8792;
+  --line:#272d36;
+  --accent:#8ea6ff;
+  --accent-soft:#1b2340;
+  --on-accent:#0e1116;
+  --lesson-1:#8ea6ff;
+  --lesson-2:#4fc3a6;
+  --lesson-3:#dda45f;
+  --lesson-4:#c98fd4;
+  --k-talk:#8b93a0;
+  --k-demo:#d9a05b;
+  --k-handson:#8ea6ff;
+  --k-team:#4fc3a6;
+  --k-review:#c98fd4;
+  --danger:#f08a8a;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 18px 40px -22px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+a{color:var(--accent)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+.wrap{max-width:1120px;margin-inline:auto}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb, var(--bg) 86%, transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;gap:14px;height:58px}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--grotesk);font-weight:700;letter-spacing:.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand-mark{width:26px;height:26px;border-radius:7px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:11px;letter-spacing:.02em}
+.lesson-nav{display:flex;gap:2px;margin-left:auto}
+.lesson-nav a{font-family:var(--mono);font-size:12px;color:var(--ink-2);text-decoration:none;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.lesson-nav a:hover{background:var(--surface-2);color:var(--ink)}
+.actions{display:flex;align-items:center;gap:6px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:13px;line-height:1.4;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--ink-3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.ghost{background:transparent}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 40%, var(--line));color:var(--ink)}
+.save-state{font-size:11px;color:var(--ink-3);font-family:var(--mono);min-width:0;white-space:nowrap;opacity:0;transition:opacity .3s}
+.save-state.on{opacity:1}
+@media (max-width:900px){.lesson-nav{display:none}}
+@media (max-width:620px){
+  .brand span:not(.brand-mark){display:none}
+  .actions .btn{padding:5px 10px;font-size:12px}
+  .save-state{display:none}
+}
+
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(34px,6vw,64px) clamp(18px,3vw,28px)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);display:flex;gap:10px;align-items:center}
+.kicker::before{content:"";width:26px;height:1px;background:var(--ink-3)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.6rem,7vw,4.4rem);line-height:1.06;letter-spacing:-.02em;margin:.28em 0 .3em;text-wrap:balance}
+.hero .thesis{font-family:var(--serif);font-size:clamp(1.05rem,2.2vw,1.35rem);color:var(--ink);max-width:34em;line-height:1.7;margin:0 0 .5em}
+.hero .sub{color:var(--ink-2);max-width:40em;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:12.5px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;color:var(--ink-2);background:var(--surface);font-family:var(--mono)}
+.chip em{font-style:normal;color:var(--ink);font-weight:500}
+
+/* ---------- overview ---------- */
+.overview{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-block:clamp(22px,4vw,36px)}
+.ov-card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px 16px 14px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+.ov-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--c) 45%, var(--line))}
+.ov-num{font-family:var(--grotesk);font-weight:700;font-size:13px;color:var(--c);letter-spacing:.06em}
+.ov-title{font-weight:700;font-size:15.5px;margin:5px 0 3px;line-height:1.35}
+.ov-meta{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.ov-tag{font-size:12px;color:var(--ink-2);margin-top:8px;line-height:1.5}
+@media (max-width:860px){.overview{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:460px){.overview{grid-template-columns:1fr}}
+
+/* ---------- legend ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:12px;color:var(--ink-3);padding-block:6px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+
+/* ---------- lesson ---------- */
+.lesson{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3.4vw,38px);margin-block:22px;scroll-margin-top:80px}
+.lesson-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px;margin-bottom:6px}
+.lesson-no{font-family:var(--grotesk);font-weight:700;font-size:clamp(2.6rem,5vw,3.6rem);line-height:.9;color:var(--c);letter-spacing:-.03em}
+.lesson-when{font-family:var(--mono);font-size:12px;color:var(--ink-3);display:flex;gap:8px;flex-wrap:wrap}
+.lesson-when b{color:var(--ink-2);font-weight:500}
+.lesson-title{font-family:var(--serif);font-weight:700;font-size:clamp(1.5rem,3vw,2rem);line-height:1.25;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.title-link{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
+.title-link:hover{color:var(--accent);border-bottom-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.title-arrow{font-family:var(--grotesk);font-size:.7em;vertical-align:.15em;transition:transform .18s ease;display:inline-block}
+.title-link:hover .title-arrow{transform:translateX(4px)}
+.lesson-sub{color:var(--ink-2);margin:2px 0 0;font-size:14.5px}
+.lesson-goal{margin:16px 0 0;padding:14px 16px;background:var(--surface-2);border-radius:12px;font-size:14.5px;color:var(--ink-2)}
+.lesson-goal b{color:var(--ink);font-weight:700}
+
+.strip{display:flex;gap:2px;height:12px;margin:20px 0 6px;border-radius:999px;overflow:hidden;background:var(--line)}
+.seg{min-width:3px;height:100%}
+.seg.talk{background:var(--k-talk)}
+.seg.demo{background:var(--k-demo)}
+.seg.handson{background:var(--k-handson)}
+.seg.team{background:var(--k-team)}
+.seg.review{background:var(--k-review)}
+.strip-scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-bottom:10px}
+
+.agenda{margin:10px 0 0;border-top:1px solid var(--line)}
+.agenda-row{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.agenda-time{font-family:var(--mono);font-size:12px;color:var(--ink-3);padding-top:3px;font-variant-numeric:tabular-nums}
+.agenda-body{min-width:0}
+.agenda-title{font-weight:500;font-size:15px;line-height:1.45}
+.agenda-desc{font-size:13px;color:var(--ink-2);line-height:1.65;white-space:pre-wrap;margin-top:2px}
+.agenda-dur{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);padding-top:4px;font-variant-numeric:tabular-nums}
+.agenda-kind{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:8px;vertical-align:1px}
+.row-tools{display:none;gap:6px;padding-top:4px}
+body.editing .row-tools{display:flex}
+.icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink-3);border-radius:6px;width:24px;height:24px;line-height:1;font-size:14px;cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{color:var(--danger);border-color:var(--danger)}
+.add-row{margin-top:12px;font-size:12.5px}
+
+.lesson-foot{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:22px}
+.foot-block h4{margin:0 0 8px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-family:var(--mono);font-weight:500}
+.out-list{display:flex;flex-wrap:wrap;gap:6px}
+.out{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:var(--ink-2);background:var(--surface-2)}
+.homework{font-size:13.5px;color:var(--ink-2);line-height:1.7}
+.quote{margin-top:20px;padding-left:18px;border-left:2px solid var(--c);font-family:var(--serif);font-size:clamp(1rem,2vw,1.15rem);line-height:1.7;color:var(--ink)}
+@media (max-width:680px){
+  .lesson-foot{grid-template-columns:1fr}
+  .agenda-row{grid-template-columns:1fr auto}
+  .agenda-time{grid-column:1/-1;padding-top:0}
+}
+
+/* ---------- panels ---------- */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3.4vw,36px);margin-block:22px;scroll-margin-top:80px}
+.panel h2{font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,1.8rem);margin:0 0 4px;letter-spacing:-.01em}
+.panel .lead{color:var(--ink-2);font-size:14px;margin:0 0 20px}
+
+.align{display:grid;gap:0;margin-top:6px}
+.align-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 18px;padding:11px 0;border-top:1px solid var(--line);align-items:baseline}
+.align-goal{font-family:var(--mono);font-size:12px;color:var(--accent);line-height:1.6}
+.align-goal b{display:block;font-family:var(--sans);color:var(--ink);font-size:13.5px;font-weight:500}
+.align-how{font-size:14px;color:var(--ink-2);line-height:1.65;min-width:0}
+@media (max-width:560px){.align-row{grid-template-columns:1fr;gap:2px}}
+
+.rubric-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;gap:2px;margin:14px 0 6px}.rb-seg{height:100%}
+.rubric-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--ink-3);margin-bottom:16px}
+.rubric-legend i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:6px}
+.rubric-table{width:100%;border-collapse:collapse;font-size:14px}
+.rubric-table th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:500;padding:0 0 8px;font-family:var(--mono)}
+.rubric-table td{padding:11px 0;border-top:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+.rubric-table td:first-child{color:var(--ink);font-weight:500;width:34%}
+.rubric-table td.score{font-family:var(--mono);color:var(--ink);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.prompts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.prompt{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:14px 15px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.prompt-scene{font-size:11.5px;font-family:var(--mono);letter-spacing:.06em;color:var(--ink-3);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prompt-text{font-size:13.5px;line-height:1.7;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.copy{border:1px solid var(--line);background:var(--surface);border-radius:6px;font-size:11px;padding:2px 8px;color:var(--ink-3);cursor:pointer;white-space:nowrap}
+.copy:hover{color:var(--ink)}
+@media (max-width:760px){.prompts{grid-template-columns:1fr}}
+
+.pit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px;margin-top:6px}
+.pit{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2);min-width:0}
+.pit b{font-family:var(--grotesk);font-size:12px;color:var(--lesson-3);padding-top:3px;letter-spacing:.04em}
+@media (max-width:760px){.pit-grid{grid-template-columns:1fr}}
+
+footer{padding-block:36px 44px;color:var(--ink-3);font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:10px}
+footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+footer a:hover{color:var(--accent)}
+
+/* ---------- edit affordances ---------- */
+body.editing [data-path]{outline:1px dashed color-mix(in srgb, var(--accent) 55%, transparent);outline-offset:4px;border-radius:4px;min-width:1ch;cursor:text}
+body.editing [data-path]:hover{background:color-mix(in srgb, var(--accent) 7%, transparent)}
+body.editing [data-path]:focus{outline:2px solid var(--accent);background:var(--accent-soft)}
+body.editing .edit-hint{display:block}
+.edit-hint{display:none;font-size:12.5px;color:var(--ink-3);background:var(--accent-soft);border-radius:10px;padding:9px 14px;margin-top:14px}
+.edit-hint b{color:var(--ink)}
+
+/* ---------- present ---------- */
+html{height:100%}
+body.present{overflow:hidden;height:100dvh;padding-block:0}
+body.present .hero,body.present .overview,body.present .legend,body.present .panel,
+body.present footer,body.present .lesson-nav,body.present .edit-hint,
+body.present .topbar .actions .save-state{display:none!important}
+body.present .lesson{display:none;border:none;background:var(--bg);box-shadow:none;padding:0;margin:0 auto;max-width:920px;height:calc(100dvh - 70px);overflow-y:auto;display:none}
+body.present .lesson.is-focus{display:block;padding-block:clamp(14px,3vh,34px) 90px}
+body.present .lesson-title{font-size:clamp(2rem,5vw,3.2rem)}
+body.present .lesson-no{font-size:clamp(3rem,7vw,5rem)}
+body.present .agenda-desc{font-size:14px}
+body.present .lesson-foot{display:none}
+body.present .strip{height:16px}
+body.present .lesson-goal{font-size:16px}
+.pager{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));display:none;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:var(--shadow);z-index:50}
+body.present .pager{display:flex}
+.pager button{border:none;background:transparent;color:var(--ink);width:34px;height:34px;border-radius:999px;cursor:pointer;font-size:16px}
+.pager button:hover{background:var(--surface-2)}
+.pager .count{font-family:var(--mono);font-size:12px;color:var(--ink-3);padding:0 6px;font-variant-numeric:tabular-nums}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,12,15,.55);backdrop-filter:blur(3px)}
+.modal.open{display:flex}
+.modal-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:86vh;display:flex;flex-direction:column;padding:18px;gap:12px;box-shadow:var(--shadow)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.modal-head h3{margin:0;font-size:16px;font-weight:700}
+.modal textarea{width:100%;flex:1;min-height:320px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);font-family:var(--mono);font-size:12px;line-height:1.65;padding:12px}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);background:var(--ink);color:var(--bg);font-size:13px;padding:8px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:70}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+html{scroll-behavior:smooth}
+</style>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top"><span class="brand-mark">VC</span><span>氛围编程四堂课</span></a>
+    <nav class="lesson-nav" aria-label="课程跳转">
+      <a href="#lesson-1">01 看见可能</a>
+      <a href="#lesson-2">02 走通全程</a>
+      <a href="#lesson-3">03 亮出作品</a>
+      <a href="#lesson-4">04 收束进阶</a>
+    </nav>
+    <div class="actions">
+      <span class="save-state" id="saveState">已自动保存</span>
+      <button class="btn" id="editBtn" aria-pressed="false">编辑</button>
+      <button class="btn" id="presentBtn">放映</button>
+      <button class="btn ghost" id="exportBtn">导出</button>
+      <button class="btn ghost" id="themeBtn" aria-label="切换深浅主题">主题</button>
+    </div>
+  </div>
+</div>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <div class="kicker" id="kicker"></div>
+    <h1 id="heroTitle"></h1>
+    <p class="thesis" id="heroThesis"></p>
+    <p class="sub" id="heroSub"></p>
+    <div class="chips" id="heroChips"></div>
+    <div class="edit-hint">编辑模式已开启：点击任意文字直接修改，改动会自动保存在本机浏览器；时间轴上的 <b>＋</b> 可增删环节。放映模式下用 ← → 翻页。</div>
+  </section>
+
+  <section class="overview" id="overview" aria-label="四节课总览"></section>
+
+  <div class="legend" aria-label="环节类型图例">
+    <span><i class="dot" style="background:var(--k-talk)"></i>讲授</span>
+    <span><i class="dot" style="background:var(--k-demo)"></i>演示</span>
+    <span><i class="dot" style="background:var(--k-handson)"></i>动手</span>
+    <span><i class="dot" style="background:var(--k-team)"></i>团队 / 答辩</span>
+    <span><i class="dot" style="background:var(--k-review)"></i>复盘</span>
+  </div>
+
+  <div id="lessons"></div>
+
+  <section class="panel" id="alignment">
+    <h2>与课程目标对齐</h2>
+    <p class="lead">本模块支撑《通用人工智能创新实践课（A）》五条课程目标中的第 ④、⑤ 条，并复用 ①–③ 已学能力。</p>
+    <div class="align" id="alignList"></div>
+  </section>
+
+  <section class="panel" id="rubric">
+    <h2>评分表</h2>
+    <p class="lead">100 分制，过程与作品并重。现场演示必须真跑，不接受纯录屏。</p>
+    <div class="rubric-bar" id="rubricBar"></div>
+    <div class="rubric-legend" id="rubricLegend"></div>
+    <table class="rubric-table">
+      <thead><tr><th>维度</th><th>评分要点</th><th style="text-align:right">分值</th></tr></thead>
+      <tbody id="rubricBody"></tbody>
+    </table>
+  </section>
+
+  <section class="panel" id="toolbox">
+    <h2>Prompt 工具箱</h2>
+    <p class="lead">贴在桌上那种。一条好 Prompt = 目标 + 上下文 + 约束 + 验收标准。</p>
+    <div class="prompts" id="prompts"></div>
+  </section>
+
+  <section class="panel" id="pitfalls">
+    <h2>避坑清单</h2>
+    <p class="lead">学生最容易踩的 8 个坑，第一节课就发下去。</p>
+    <div class="pit-grid" id="pits"></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>配套文档：<a href="outline.md">outline.md 完整大纲</a> · 教程底座：Easy-Vibe / Google · Microsoft</span>
+  <span id="footMeta">共 4 节 · 每节 100 分钟</span>
+</footer>
+
+<div class="pager" id="pager">
+  <button id="prevBtn" aria-label="上一节">←</button>
+  <span class="count" id="pagerCount">1 / 4</span>
+  <button id="nextBtn" aria-label="下一节">→</button>
+  <button id="exitBtn" aria-label="退出放映">✕</button>
+</div>
+
+<div class="modal" id="exportModal" role="dialog" aria-modal="true" aria-label="导出 Markdown">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>导出 Markdown</h3>
+      <button class="btn ghost" data-close>关闭</button>
+    </div>
+    <textarea id="exportText" spellcheck="false"></textarea>
+    <div class="modal-foot">
+      <span class="save-state on" id="copyState" style="margin-right:auto">复制后粘贴进 README 即可</span>
+      <button class="btn primary" id="copyBtn">复制</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STORE_KEY = "vibe-syllabus-v2";
+  var THEME_KEY = "vibe-syllabus-theme";
+
+  var DEFAULT = {
+    meta: {
+      kicker: "B010303 · 第 14、16 周 · 8 学时",
+      title: "氛围编程实战",
+      thesis: "会说话，就能做出东西；但做出来的东西，要经得起别人用。",
+      sub: "《通用人工智能创新实践课（A）》的第 14、16 周模块：从一句话到能玩的小游戏，再到别人扫码就能用的 AI 应用。四节课交付原型、仓库、报告与演示视频。",
+      chips: ["第 14 周 4 学时", "第 16 周 4 学时", "12 支队伍", "平时 30% + 项目 70%", "B11-301 · 重庆"]
+    },
+    alignment: [
+      { goal: "目标 ①", name: "开发基础", how: "全程用 Git 提交、环境变量与命令行；项目仓库须含可回溯的提交记录" },
+      { goal: "目标 ②", name: "AI 模型实践", how: "项目必须接入至少 1 个真实模型能力（文本 / 视觉 / 语音），现场演示调用" },
+      { goal: "目标 ③", name: "智能体开发", how: "选题限定 AI 应用或智能体方向，鼓励复用第 10–12 周的工具调用、记忆与 RAG" },
+      { goal: "目标 ④", name: "高效开发范式", how: "本模块主线：Coding Agent 驱动从需求到原型的快速迭代，Prompt 记录可追溯" },
+      { goal: "目标 ⑤", name: "综合性项目实践", how: "12 队完成需求分析 → 原型 → 实现 → 部署 → 仓库 / 报告 / 视频交付与答辩" }
+    ],
+    lessons: [
+      {
+        no: "01",
+        day: "第 14 周 · 周一",
+        time: "14:00–15:40",
+        name: "看见可能",
+        tag: "Vibe Coding 是什么，以及你的第一次「说人话写程序」",
+        goal: "理解 Vibe Coding 在「LLM → Agent → Coding Agent」链条中的位置；建立工程底线；在 TRAE 里完成第一次「描述 → 生成 → 运行 → 修改」。",
+        agenda: [
+          { time: "14:00", dur: 8, kind: "talk", title: "破冰：脑内 App 拍卖会", desc: "举手投票：「你手机里有没有一个『要是有就好了』的 App？」请 3 位同学用一句话说点子，老师记在白板上，第 4 节回看。" },
+          { time: "14:08", dur: 12, kind: "talk", title: "从 LLM 到 Coding Agent", desc: "呼应第 8/10/12 周：模型会推理、智能体会用工具、Coding Agent 会读写文件、跑命令、看报错；对比传统编程 / 低代码 / Vibe Coding 三代方式。" },
+          { time: "14:20", dur: 15, kind: "demo", title: "三案例现场演示", desc: "贪吃蛇 3 分钟做出；电商内容工作台从需求到多页面；一句话做个人主页并上线。每段暂停问：「你会怎么改？」" },
+          { time: "14:35", dur: 10, kind: "talk", title: "上下文、幻觉与验证", desc: "讲上下文窗口、模型为什么会一本正经地编、为什么必须跑一遍再相信；画出「描述 → 生成 → 运行 → 观察」闭环。" },
+          { time: "14:45", dur: 20, kind: "handson", title: "TRAE 上手四步", desc: "安装登录 → 新建项目（含 git init）→ 第一句 Prompt → 运行与预览。老师巡场，助教兜底。" },
+          { time: "15:05", dur: 15, kind: "handson", title: "全场实战：60 秒贪吃蛇", desc: "照抄第一句 Prompt 做出贪吃蛇，每人至少改 1 处（换皮肤 / 加速度 / 加音效）；做得快的上台演示 30 秒。" },
+          { time: "15:20", dur: 10, kind: "talk", title: "工程底线：看得懂才敢用", desc: "让 AI 解释刚写的代码；演示一次 git commit 与回滚；立规矩：看不懂就让 AI 解释，解释不通就回滚。" },
+          { time: "15:30", dur: 10, kind: "review", title: "收尾与作业", desc: "每人交 3 个「AI 应用 / 智能体」方向的选题，各一句话 + 目标用户；预告下节课从 0 到 1 完整走一遍。" }
+        ],
+        outputs: ["跑通的小游戏", "装好的 TRAE", "3 个选题方向"],
+        homework: "装好 TRAE 与 Git；交 3 个选题方向（各一句话 + 目标用户）；浏览 Easy-Vibe Stage 0 贪吃蛇章节。",
+        quote: "你不需要会写代码，你需要学会把想要的东西说清楚，并且有耐心陪 AI 改到对。"
+      },
+      {
+        no: "02",
+        day: "第 14 周 · 周二",
+        time: "09:00–10:40",
+        name: "走通全程",
+        tag: "一个 AI 应用从 0 到 1，然后你们组队出发",
+        goal: "完整走一遍「想法 → 需求 → 单页原型 → 接 AI → 排错 → 仓库 / 报告 / 视频」；完成分组与立项。",
+        agenda: [
+          { time: "09:00", dur: 5, kind: "review", title: "回顾与翻车现场", desc: "收作业；展示 2 个「AI 写崩了」的截图，现场用「截图 + 完整报错 + 一句目标」问 AI 修复。" },
+          { time: "09:05", dur: 12, kind: "talk", title: "第一幕：好创意与 MVP", desc: "一句话 PRD：给【谁】解决【什么痛】，第一版只做【一件事】；明确选题须落在 AI 应用或智能体方向。" },
+          { time: "09:17", dur: 23, kind: "handson", title: "第二幕：单页原型跑通主流程", desc: "只做「上传 → 填写 → 生成 → 复制」一条主流程；演示三轮迭代（布局 → 交互 → 空状态）；一次只改一件事。" },
+          { time: "09:40", dur: 15, kind: "demo", title: "第三幕：接入真实 AI 能力", desc: "文本、图片理解、语音各演示一次；Key 放环境变量，绝不写进前端；没有 Key 的组用模拟数据也能交。" },
+          { time: "09:55", dur: 12, kind: "handson", title: "第四幕：排错与验收", desc: "F12 → Console / Network → 截图 → 问 AI；讲端口占用、依赖缺失、白屏、Key 无效、跨域五类高频错；演示部署到 Vercel。" },
+          { time: "10:07", dur: 12, kind: "talk", title: "第五幕：交付三件套", desc: "仓库：git init、README、按里程碑提交；报告：目标 / 方案 / 实现 / AI 协作 / 评估 / 分工；视频：3–5 分钟讲价值与实现。" },
+          { time: "10:19", dur: 16, kind: "team", title: "组队立项：12 队开张", desc: "3–5 人一队；填立项卡：队名、一句话产品、目标用户、用到的模型能力、MVP 三件事、分工；老师逐组砍掉超范围功能。" },
+          { time: "10:35", dur: 5, kind: "talk", title: "交付说明与答疑", desc: "一周时间表：第 3 天原型、第 5 天接 AI、第 7 天部署、第 8 天报告与视频、第 9 天预演；发答辩模板与评分表。" }
+        ],
+        outputs: ["12 份立项卡", "单页原型", "仓库骨架"],
+        homework: "一周内：多页面原型 → 接 1 个 AI 能力 → 保持提交 → 部署 → 报告初稿 → 演示视频 → 内部预演。",
+        quote: "一次只改一件事。改完就跑，跑通再继续。"
+      },
+      {
+        no: "03",
+        day: "第 16 周 · 周一",
+        time: "14:00–15:40",
+        name: "亮出作品（上）",
+        tag: "实践验收：6 组展示 + 现场互评 + 老师点评",
+        goal: "验收前 6 组的实践成果；让「看别人怎么做」成为第二次学习。",
+        agenda: [
+          { time: "14:00", dur: 5, kind: "talk", title: "开场规则", desc: "12 分钟讲 + 3 分钟问答；台下每组持互评表；提醒项目三件套截止时间。" },
+          { time: "14:05", dur: 90, kind: "team", title: "6 组 × 15 分钟答辩", desc: "痛点 1 分钟 → 现场演示 5 分钟（必须真跑）→ 关键 Prompt 与踩坑 3 分钟 → 技术方案一句话 → 用户反馈 1 分钟 → 问答 3 分钟。老师每组点评 2 分钟：1 个亮点 + 1 个必改项。" },
+          { time: "15:35", dur: 5, kind: "review", title: "中场复盘", desc: "统计互评、公布当前排名；给下半场 3 条避雷建议：别超时、别念稿、别只讲技术不讲用户。" }
+        ],
+        outputs: ["6 场答辩", "互评表", "现场排名"],
+        homework: "下半场队伍按互评意见修改，准备 11 分钟版本；上半场队伍补完互评表。",
+        quote: "现场跑起来的 Demo，比完美的录屏值钱。"
+      },
+      {
+        no: "04",
+        day: "第 16 周 · 周二",
+        time: "09:00–10:40",
+        name: "亮出作品（下）",
+        tag: "6 组答辩、颁奖、复盘、进阶路线",
+        goal: "完成后 6 组答辩与项目验收；颁奖；把「这一次的经历」沉淀成「下一次的方法」。",
+        agenda: [
+          { time: "09:00", dur: 5, kind: "talk", title: "开场", desc: "重申规则；提醒互评表与三件套提交。" },
+          { time: "09:05", dur: 70, kind: "team", title: "6 组 × 11 分钟答辩", desc: "10 分钟讲 + 1 分钟快问；仍要求现场真跑，演示崩了当场排错，这本身就是加分项。" },
+          { time: "10:15", dur: 15, kind: "review", title: "颁奖与总评", desc: "最佳作品 / 最佳创意 / 最佳 AI 协作 / 最佳翻车复活；老师总评哪些做法值得沉淀成团队 SOP。" },
+          { time: "10:30", dur: 10, kind: "review", title: "复盘与进阶", desc: "每人写 3 行复盘；收尾第 1 节的点子白板；进阶路线：Claude Code / Cursor → MCP → 多智能体 → 小程序 / App。" }
+        ],
+        outputs: ["6 场答辩", "4 个奖项", "项目三件套归档"],
+        homework: "答辩后 48 小时内补齐仓库、报告、视频；每人交一页复盘：目标 / 过程 / 结果 / 三个教训 / 下一步。",
+        quote: "完成比完美更重要。先做出来，再做好。"
+      }
+    ],
+    rubric: [
+      { dim: "选题创新性", score: 20, note: "痛点真实、方向落在 AI 应用或智能体系统、方案有差异化" },
+      { dim: "技术实现与代码质量", score: 35, note: "主流程可用、能部署；代码结构与提交记录可回溯；AI 协作过程可追溯；有基本异常处理" },
+      { dim: "报告质量", score: 25, note: "报告结构完整；README 能让陌生人复现；视频 3–5 分钟讲清价值与实现" },
+      { dim: "团队协作", score: 20, note: "分工明确、提交分布合理、互评与答辩配合到位" }
+    ],
+    prompts: [
+      { scene: "需求澄清", text: "我要做一个【产品】，给【谁】解决【什么痛】。请先不要写代码，用 5 个问题帮我把需求问清楚，再给出第一版最小功能清单。" },
+      { scene: "生成原型", text: "用单文件 HTML + Tailwind 做一个【页面】，只实现【一条主流程】，移动端优先。先给方案再写代码。" },
+      { scene: "精准修改", text: "只改【某处】，不要动其他代码。改完告诉我你改了哪几行、为什么。" },
+      { scene: "报错求助", text: "我的目标是【…】；我做了【…】；完整报错是【粘贴】；截图是【…】。请先判断最可能的原因，再给最小修改方案。" },
+      { scene: "代码解释", text: "先别改代码。按模块解释这段代码在做什么，用生活类比，指出最可能出问题的地方。" },
+      { scene: "智能体设计", text: "我要做一个【任务】的智能体。请帮我拆成：输入 → 工具调用 → 记忆 → 输出，并说明每一步失败时怎么兜底。" },
+      { scene: "验收自查", text: "请以挑剔的用户身份，列出这个页面最容易被卡住的 5 个地方，并按严重程度排序。" }
+    ],
+    pitfalls: [
+      "一上来就要「完整电商平台」，范围爆炸，最后什么都没跑通",
+      "一次性贴 500 字需求，AI 只能猜，产出必然跑偏",
+      "一报错就重开项目，其实 90% 的错能靠截图问出来",
+      "只看代码不运行，AI 说「已完成」不等于真能跑",
+      "把 API Key 写进前端代码，泄露即欠费",
+      "一直加功能，从不给自己用一遍，主流程早断了",
+      "演示前才部署，环境问题总在最后一刻爆发",
+      "答辩只讲技术名词，不讲用户和故事"
+    ]
+  };
+
+  // ---------- helpers ----------
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c];
+    });
+  }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return null;
+      var v = JSON.parse(raw);
+      return (v && v.meta && Array.isArray(v.lessons)) ? v : null;
+    }catch(e){ return null; }
+  }
+  var DATA = load() || clone(DEFAULT);
+
+  var saveTimer = null;
+  function save(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(DATA)); }catch(e){}
+    var st = $("#saveState");
+    st.textContent = "已自动保存 " + new Date().toLocaleTimeString("zh-CN", {hour:"2-digit", minute:"2-digit"});
+    st.classList.add("on");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function(){ st.classList.remove("on"); }, 2200);
+  }
+
+  function setPath(obj, path, value){
+    var parts = path.split(".");
+    var cur = obj;
+    for(var i=0;i<parts.length-1;i++){ cur = cur[parts[i]]; if(!cur) return; }
+    cur[parts[parts.length-1]] = value;
+  }
+  function getPath(obj, path){
+    return path.split(".").reduce(function(a,k){ return a ? a[k] : undefined; }, obj);
+  }
+
+  var KINDS = { talk:"讲授", demo:"演示", handson:"动手", team:"团队", review:"复盘" };
+  var kindColor = { talk:"var(--k-talk)", demo:"var(--k-demo)", handson:"var(--k-handson)", team:"var(--k-team)", review:"var(--k-review)" };
+
+  // ---------- render ----------
+  function renderHero(){
+    $("#kicker").textContent = DATA.meta.kicker;
+    $("#heroTitle").textContent = DATA.meta.title;
+    $("#heroThesis").textContent = DATA.meta.thesis;
+    $("#heroSub").textContent = DATA.meta.sub;
+    $("#heroChips").innerHTML = DATA.meta.chips.map(function(c){ return '<span class="chip">' + esc(c) + "</span>"; }).join("");
+    $("#footMeta").textContent = "共 " + DATA.lessons.length + " 节 · " + DATA.lessons.reduce(function(n,l){
+      return n + l.agenda.reduce(function(m,a){ return m + (Number(a.dur)||0); }, 0);
+    },0) + " 分钟";
+  }
+
+  function renderOverview(){
+    $("#overview").innerHTML = DATA.lessons.map(function(l, i){
+      return '<a class="ov-card" href="#lesson-' + (i+1) + '" style="--c:var(--lesson-' + (i+1) + ')">' +
+        '<div class="ov-num">' + esc(l.no) + " · " + esc(l.day) + "</div>" +
+        '<div class="ov-title">' + esc(l.name) + "</div>" +
+        '<div class="ov-meta">' + esc(l.time) + "</div>" +
+        '<div class="ov-tag">' + esc(l.tag) + "</div></a>";
+    }).join("");
+  }
+
+  function editAttr(path){
+    return editing ? ' contenteditable="true" spellcheck="false" data-path="' + path + '"' : "";
+  }
+
+  function renderLessons(){
+    $("#lessons").innerHTML = DATA.lessons.map(function(l, li){
+      var total = l.agenda.reduce(function(m,a){ return m + (Number(a.dur)||0); }, 0) || 1;
+      var start = l.agenda.length ? l.agenda[0].time : "";
+      var end = l.time.split("–")[1] || "";
+      var segs = l.agenda.map(function(a){
+        var w = Math.max(2, Math.round((Number(a.dur)||0) / total * 1000) / 10);
+        return '<div class="seg ' + esc(a.kind) + '" style="flex:' + w + ' 1 0" title="' + esc(a.time + " · " + a.title + " · " + a.dur + " 分钟") + '"></div>';
+      }).join("");
+      var rows = l.agenda.map(function(a, ai){
+        return '<div class="agenda-row">' +
+          '<div class="agenda-time" data-path="lessons.' + li + '.agenda.' + ai + '.time"' + editAttr() + ">" + esc(a.time) + "</div>" +
+          '<div class="agenda-body">' +
+            '<div class="agenda-title"><span class="agenda-kind" style="background:' + kindColor[a.kind] + '"></span><span data-path="lessons.' + li + '.agenda.' + ai + '.title"' + editAttr() + ">" + esc(a.title) + "</span></div>" +
+            '<div class="agenda-desc" data-path="lessons.' + li + '.agenda.' + ai + '.desc"' + editAttr() + ">" + esc(a.desc) + "</div>" +
+          "</div>" +
+          '<div class="agenda-dur" data-path="lessons.' + li + '.agenda.' + ai + '.dur"' + editAttr() + ">" + esc(a.dur) + "′</div>" +
+          '<div class="row-tools"><button class="icon-btn" data-action="del-agenda" data-l="' + li + '" data-i="' + ai + '" title="删除该环节" aria-label="删除该环节">×</button></div>' +
+        "</div>";
+      }).join("");
+      var addBtn = editing ? '<button class="btn add-row" data-action="add-agenda" data-l="' + li + '">＋ 添加环节</button>' : "";
+      var outs = l.outputs.map(function(o, oi){
+        return '<span class="out"' + (editing ? ' contenteditable="true" spellcheck="false" data-path="lessons.' + li + '.outputs.' + oi + '"' : "") + ">" + esc(o) + "</span>";
+      }).join("");
+      return '<section class="lesson" id="lesson-' + (li+1) + '" data-lesson="' + li + '" style="--c:var(--lesson-' + (li+1) + ')">' +
+        '<div class="lesson-head">' +
+          '<div class="lesson-no">' + esc(l.no) + "</div>" +
+          '<div style="min-width:0">' +
+            '<div class="lesson-when"><span><b>' + esc(l.day) + "</b></span><span>" + esc(l.time) + "</span><span>100 分钟</span></div>" +
+            '<h2 class="lesson-title">' + (li === 0 && !editing
+              ? '<a class="title-link" href="lesson-1.html">' + esc(l.name) + ' <span class="title-arrow" aria-hidden="true">→</span></a>'
+              : '<span data-path="lessons.' + li + '.name"' + editAttr() + ">" + esc(l.name) + "</span>") + "</h2>" +
+            '<p class="lesson-sub" data-path="lessons.' + li + '.tag"' + editAttr() + ">" + esc(l.tag) + "</p>" +
+          "</div>" +
+        "</div>" +
+        '<p class="lesson-goal"><b>本节目标 · </b><span data-path="lessons.' + li + '.goal"' + editAttr() + ">" + esc(l.goal) + "</span></p>" +
+        '<div class="strip" role="img" aria-label="时间分配条">' + segs + "</div>" +
+        '<div class="strip-scale"><span>' + esc(start) + "</span><span>" + esc(end) + "</span></div>" +
+        '<div class="agenda">' + rows + "</div>" + addBtn +
+        '<div class="lesson-foot">' +
+          '<div class="foot-block"><h4>本节课产出</h4><div class="out-list">' + outs + "</div></div>" +
+          '<div class="foot-block"><h4>课后任务</h4><p class="homework" data-path="lessons.' + li + '.homework"' + editAttr() + ">" + esc(l.homework) + "</p></div>" +
+        "</div>" +
+        '<div class="quote" data-path="lessons.' + li + '.quote"' + editAttr() + ">" + esc(l.quote) + "</div>" +
+      "</section>";
+    }).join("");
+  }
+
+  function renderAlignment(){
+    var el = $("#alignList");
+    if(!el) return;
+    el.innerHTML = (DATA.alignment || []).map(function(a){
+      return '<div class="align-row"><div class="align-goal">' + esc(a.goal) + "<b>" + esc(a.name) + "</b></div>" +
+        '<div class="align-how" data-path="alignment.' + (DATA.alignment.indexOf(a)) + '.how"' + editAttr() + ">" + esc(a.how) + "</div></div>";
+    }).join("");
+  }
+
+  function renderRubric(){
+    var total = DATA.rubric.reduce(function(n,r){ return n + Number(r.score); }, 0) || 1;
+    var shades = ["var(--lesson-1)","var(--lesson-2)","var(--lesson-3)","var(--lesson-4)","var(--k-talk)"];
+    $("#rubricBar").innerHTML = DATA.rubric.map(function(r, i){
+      return '<div class="rb-seg" style="flex:' + Number(r.score) + ' 1 0;background:' + (shades[i%shades.length]) + '" title="' + esc(r.dim + " " + r.score + " 分") + '"></div>';
+    }).join("");
+    $("#rubricLegend").innerHTML = DATA.rubric.map(function(r, i){
+      return "<span><i style=\"background:" + (shades[i%shades.length]) + "\"></i>" + esc(r.dim) + " · " + esc(r.score) + " 分</span>";
+    }).join("");
+    $("#rubricBody").innerHTML = DATA.rubric.map(function(r){
+      return "<tr><td>" + esc(r.dim) + '</td><td>' + esc(r.note) + '</td><td class="score">' + esc(r.score) + "</td></tr>";
+    }).join("") + '<tr><td style="font-weight:700">合计</td><td></td><td class="score">' + total + "</td></tr>";
+  }
+
+  function renderPrompts(){
+    $("#prompts").innerHTML = DATA.prompts.map(function(p, i){
+      return '<div class="prompt">' +
+        '<div class="prompt-scene"><span>' + esc(p.scene) + '</span><button class="copy" data-copy="' + i + '">复制</button></div>' +
+        '<div class="prompt-text" data-path="prompts.' + i + '.text"' + editAttr() + ">" + esc(p.text) + "</div>" +
+      "</div>";
+    }).join("");
+  }
+
+  function renderPits(){
+    $("#pits").innerHTML = DATA.pitfalls.map(function(t, i){
+      return '<div class="pit"><b>' + String(i+1).padStart(2,"0") + "</b><span data-path=\"pitfalls." + i + "\"" + editAttr() + ">" + esc(t) + "</span></div>";
+    }).join("");
+  }
+
+  var editing = false;
+
+  function renderAll(){
+    renderHero();
+    renderOverview();
+    renderLessons();
+    renderAlignment();
+    renderRubric();
+    renderPrompts();
+    renderPits();
+    applyPresent();
+  }
+
+  // ---------- editing ----------
+  document.addEventListener("input", function(e){
+    var el = e.target.closest("[data-path]");
+    if(!el || !editing) return;
+    var path = el.getAttribute("data-path");
+    var value = el.innerText.replace(/ /g, " ").replace(/\n{3,}/g, "\n\n").trim();
+    if(/\.dur$/.test(path)){
+      var n = parseInt(value, 10);
+      if(!isNaN(n)) value = n;
+    }
+    setPath(DATA, path, value);
+    save();
+  });
+
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-action]");
+    if(btn){
+      e.preventDefault();
+      var li = Number(btn.dataset.l);
+      if(btn.dataset.action === "add-agenda"){
+        var list = DATA.lessons[li].agenda;
+        var last = list[list.length-1];
+        list.push({ time: last ? last.time : "00:00", dur: 5, kind: "talk", title: "新环节", desc: "点击这里写这一环节做什么。" });
+        renderLessons(); save(); applyPresent();
+      }
+      if(btn.dataset.action === "del-agenda"){
+        DATA.lessons[li].agenda.splice(Number(btn.dataset.i), 1);
+        renderLessons(); save(); applyPresent();
+      }
+      return;
+    }
+
+    var cp = e.target.closest("[data-copy]");
+    if(cp){
+      var txt = DATA.prompts[Number(cp.dataset.copy)].text;
+      copyText(txt, "Prompt 已复制");
+      return;
+    }
+
+    if(e.target.closest("[data-close]")) closeModal();
+  });
+
+  function copyText(text, msg){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand("copy"); }catch(err){}
+      document.body.removeChild(ta);
+      toast(msg);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(msg); }, fallback);
+    } else fallback();
+  }
+
+  var toastTimer;
+  function toast(msg){
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 1800);
+  }
+
+  // ---------- theme ----------
+  function initTheme(){
+    try{
+      var saved = localStorage.getItem(THEME_KEY);
+      if(saved) document.documentElement.setAttribute("data-theme", saved);
+    }catch(e){}
+  }
+  $("#themeBtn").addEventListener("click", function(){
+    var root = document.documentElement;
+    var cur = root.getAttribute("data-theme");
+    if(!cur){
+      cur = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try{ localStorage.setItem(THEME_KEY, next); }catch(e){}
+  });
+
+  // ---------- edit / present ----------
+  $("#editBtn").addEventListener("click", function(){
+    editing = !editing;
+    document.body.classList.toggle("editing", editing);
+    this.setAttribute("aria-pressed", editing ? "true" : "false");
+    this.textContent = editing ? "完成" : "编辑";
+    this.classList.toggle("primary", editing);
+    renderLessons(); renderPrompts(); renderPits(); applyPresent();
+    if(editing) toast("点击文字即可修改");
+  });
+
+  var presentIndex = 0;
+
+  function applyPresent(){
+    var lessons = document.querySelectorAll(".lesson");
+    lessons.forEach(function(el, i){ el.classList.toggle("is-focus", i === presentIndex); });
+    $("#pagerCount").textContent = (presentIndex+1) + " / " + lessons.length;
+  }
+
+  function goPresent(dir){
+    var n = DATA.lessons.length;
+    presentIndex = (presentIndex + dir + n) % n;
+    applyPresent();
+  }
+
+  $("#presentBtn").addEventListener("click", function(){
+    document.body.classList.add("present");
+    presentIndex = 0;
+    applyPresent();
+    if(document.documentElement.requestFullscreen){
+      document.documentElement.requestFullscreen().catch(function(){});
+    }
+  });
+  $("#exitBtn").addEventListener("click", exitPresent);
+  $("#prevBtn").addEventListener("click", function(){ goPresent(-1); });
+  $("#nextBtn").addEventListener("click", function(){ goPresent(1); });
+
+  function exitPresent(){
+    document.body.classList.remove("present");
+    if(document.fullscreenElement && document.exitFullscreen){
+      document.exitFullscreen().catch(function(){});
+    }
+  }
+
+  document.addEventListener("keydown", function(e){
+    if(!document.body.classList.contains("present")) return;
+    if(e.key === "ArrowRight" || e.key === " " || e.key === "PageDown"){ e.preventDefault(); goPresent(1); }
+    if(e.key === "ArrowLeft" || e.key === "PageUp"){ e.preventDefault(); goPresent(-1); }
+    if(e.key === "Escape"){ exitPresent(); }
+  });
+
+  // ---------- export ----------
+  function buildMarkdown(){
+    var m = DATA.meta;
+    var lines = [];
+    lines.push("# " + m.title + " · 课程大纲", "");
+    lines.push("> " + m.thesis, "");
+    lines.push(m.sub, "");
+    lines.push("**课程信息**：" + m.chips.join(" · "), "");
+    lines.push("---", "");
+    if(DATA.alignment && DATA.alignment.length){
+      lines.push("## 与课程目标对齐", "");
+      DATA.alignment.forEach(function(a){ lines.push("- **" + a.goal + " " + a.name + "**：" + a.how); });
+      lines.push("");
+    }
+    DATA.lessons.forEach(function(l){
+      lines.push("## 第 " + Number(l.no) + " 节｜" + l.day + " " + l.time + " · " + l.name, "");
+      lines.push("**目标**：" + l.goal, "");
+      lines.push("| 时间 | 时长 | 环节 | 说明 |");
+      lines.push("| --- | --- | --- | --- |");
+      l.agenda.forEach(function(a){
+        lines.push("| " + a.time + " | " + a.dur + " 分钟 | " + a.title + " | " + String(a.desc).replace(/\n/g, " ") + " |");
+      });
+      lines.push("");
+      lines.push("**产出**：" + l.outputs.join("、"), "");
+      lines.push("**课后**：" + l.homework, "");
+      lines.push("> " + l.quote, "");
+    });
+    lines.push("---", "", "## 评分表（100 分）", "");
+    lines.push("| 维度 | 分值 | 评分要点 |");
+    lines.push("| --- | --- | --- |");
+    DATA.rubric.forEach(function(r){ lines.push("| " + r.dim + " | " + r.score + " | " + r.note + " |"); });
+    lines.push("", "## Prompt 工具箱", "");
+    DATA.prompts.forEach(function(p){ lines.push("- **" + p.scene + "**：" + p.text); });
+    lines.push("", "## 避坑清单", "");
+    DATA.pitfalls.forEach(function(t, i){ lines.push((i+1) + ". " + t); });
+    return lines.join("\n");
+  }
+
+  function openExport(){
+    $("#exportText").value = buildMarkdown();
+    $("#exportModal").classList.add("open");
+    $("#exportText").focus();
+    $("#exportText").select();
+  }
+  function closeModal(){ $("#exportModal").classList.remove("open"); }
+  $("#exportBtn").addEventListener("click", openExport);
+  $("#copyBtn").addEventListener("click", function(){
+    copyText($("#exportText").value, "Markdown 已复制");
+  });
+  $("#exportModal").addEventListener("click", function(e){ if(e.target === this) closeModal(); });
+
+  window.addEventListener("hashchange", function(){
+    if(document.body.classList.contains("present")) exitPresent();
+  });
+
+  // ---------- boot ----------
+  initTheme();
+  renderAll();
+})();
+</script>
