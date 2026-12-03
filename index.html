@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="氛围编程教学课堂，提供 TRAE 与 DeepSeek Harness 两个版本。">
+  <title>氛围编程实践课</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101318;--panel:#191e26;--line:#303741;--text:#edf0f4;--muted:#a0a8b4;--blue:#9bb0ff;--mint:#55d6b0;--serif:"Noto Serif SC","Songti SC",serif;--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#222a3a,var(--bg) 62%);color:var(--text);font:16px/1.7 var(--sans);min-height:100vh}main{max-width:1040px;margin:auto;padding:9vh 24px 48px}header{max-width:700px;margin:0 auto 38px;text-align:center}.tag{font:12px/1.4 ui-monospace,monospace;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}h1{font:600 clamp(38px,7vw,68px)/1.18 var(--serif);letter-spacing:-.035em;margin:18px 0 14px}header p{color:var(--muted);margin:0;font-size:17px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#1c222b,var(--panel));padding:27px;display:flex;flex-direction:column;min-height:330px;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:#596477}.card::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;filter:blur(70px);opacity:.14;right:-90px;top:-110px;background:var(--glow)}.card.trae{--glow:var(--blue)}.card.dsh{--glow:var(--mint)}.version{font:12px ui-monospace,monospace;letter-spacing:.15em;color:var(--accent);text-transform:uppercase}.trae .version{--accent:var(--blue)}.dsh .version{--accent:var(--mint)}h2{font:600 30px/1.3 var(--serif);margin:14px 0 8px}.card p{color:var(--muted);margin:0 0 20px;max-width:36em}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;margin-bottom:18px}.meta span{border:1px solid var(--line);border-radius:99px;padding:3px 10px;font:11px ui-monospace,monospace;color:#c3c9d2}.go{display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:var(--text);font-weight:700;border-top:1px solid var(--line);padding-top:14px}.go b{font-size:22px;font-weight:400;transition:transform .2s}.go:hover b{transform:translateX(4px)}.syllabus{display:block;text-align:center;margin-top:22px;padding:13px;color:var(--muted);text-decoration:none}.syllabus:hover{color:var(--text)}footer{text-align:center;color:#737c89;font:12px ui-monospace,monospace;padding:30px 0 0}@media(max-width:700px){main{padding:52px 17px 35px}.cards{grid-template-columns:1fr}.card{min-height:280px;padding:22px}h2{font-size:27px}header p{font-size:15px}}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="tag">Vibe Coding · Classroom</div>
+      <h1>从一个想法<br>到一个能跑的作品</h1>
+      <p>选择本节课使用的 AI 编程环境，跟着课堂步骤完成第一个可运行项目。</p>
+    </header>
+    <section class="cards" aria-label="选择课堂版本">
+      <article class="card trae">
+        <div class="version">01 / TRAE</div>
+        <h2>TRAE 课堂</h2>
+        <p>面向 TRAE IDE 的逐步实操课堂，从打开项目、生成代码到运行、修改和 Git 存档。</p>
+        <div class="meta"><span>IDE 工作流</span><span>100 分钟</span><span>贪吃蛇实战</span></div>
+        <a class="go" href="lesson-1.html"><span>进入 TRAE 课堂</span><b>↗</b></a>
+      </article>
+      <article class="card dsh">
+        <div class="version">02 / DSH</div>
+        <h2>DeepSeek Harness 课堂</h2>
+        <p>面向 Harness 的 Agent 工作流，练习描述任务、检查改动、运行代码、读取报错与验证结果。</p>
+        <div class="meta"><span>Agent 工作区</span><span>100 分钟</span><span>贪吃蛇实战</span></div>
+        <a class="go" href="lesson-1-dsh.html"><span>进入 DSH 课堂</span><b>↗</b></a>
+      </article>
+    </section>
+    <a class="syllabus" href="trae-slides.html">打开 TRAE 课堂 Slides　→</a>
+    <a class="syllabus" href="course-syllabus.html">查看四堂课课程大纲　→</a>
+    <footer>通用人工智能创新实践课 · 第 14 周</footer>
+  </main>
+</body>
+</html>

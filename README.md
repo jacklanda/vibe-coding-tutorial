@@ -2,24 +2,27 @@
 
 面向**分布式开发课程**的 Vibe Coding 模块教学包，配套《通用人工智能创新实践课（A）》第 14、16 周（8 学时）。
 
-两个单文件网页，零构建、零依赖：clone 下来双击就能讲，改起来也只是编辑 HTML。
+零构建、零依赖的课堂网页，clone 下来双击即可使用。第一课提供 TRAE 与 DeepSeek Harness（DSH）两个独立版本，共用四堂课大纲。TRAE 在线 Slides 收录了完整课堂流程、实操 Prompt、讲师组织与应急内容，以及 `assets/trae/` 中的全部 9 张截图。
 
 ## 快速开始
 
 ```bash
 git clone https://github.com/jacklanda/vibe-coding-tutorial.git
 cd vibe-coding-tutorial
-open course-syllabus.html   # macOS；Windows 直接双击
+open index.html              # macOS；Windows 直接双击
 ```
 
-第一课的入口在大纲页里：点标题「看见可能」。
+首页可选择 TRAE 或 DSH 课堂，也可直接打开课程大纲。
 
 ## 目录
 
 ```
 .
+├── index.html             # TRAE / DSH 课堂版本选择页
+├── trae-slides.html       # 第一课 TRAE 浅色课堂 Slides（键盘翻页 / 打印 PDF）
 ├── course-syllabus.html   # 可视化课程大纲（可编辑 / 放映 / 导出）
-├── lesson-1.html          # 第一课逐字教案（100 分钟）
+├── lesson-1.html          # 第一课 TRAE 逐字教案（100 分钟）
+├── lesson-1-dsh.html      # 第一课 DeepSeek Harness 逐字教案（100 分钟）
 ├── outline.md             # 完整课程大纲（Markdown）
 ├── assets/trae/           # 9 张实操截图，页面按文件名自动加载
 ├── docs/教学大纲.pdf       # 学院版教学大纲，本模块的约束来源
@@ -40,7 +43,7 @@ open course-syllabus.html   # macOS；Windows 直接双击
 
 ## 复现与继续开发
 
-**环境**：任意现代浏览器；不需要 Node、不需要本地服务。
+**课堂资料环境**：任意现代浏览器；网页不需要 Node 或本地服务。DSH 实操需按 [DeepSeek Harness 官方页面](https://www.deepseek.com/en/harness) 安装桌面应用，或按其 [GitHub README](https://github.com/deepseek-ai/deepseek-harness) 安装并启动 Web UI。
 
 **改内容**（推荐在网页里改）：
 
