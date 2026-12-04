@@ -2,60 +2,433 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="TRAE 氛围编程实践课演示 Slides。"><title>TRAE 氛围编程实践课</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#101216;--ink:#f1f0ec;--muted:#a2a39f;--line:#30343d;--blue:#9bb1ff;--blue-dim:#252d44;--mint:#8ad6bd;--serif:"Noto Serif SC","Songti SC",serif;--sans:"DM Sans","PingFang SC","Microsoft YaHei",sans-serif;--mono:"DM Mono",monospace}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}button{font:inherit;color:inherit}.app{width:100%;height:100%;display:grid;grid-template-rows:64px minmax(0,1fr) 62px;background:radial-gradient(ellipse at 50% 36%,#1c2029 0,#111318 55%,#0c0e12 100%)}.topbar,.bottom{display:flex;align-items:center;padding:0 30px}.topbar{border-bottom:1px solid #ffffff0c;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}.mark{width:25px;height:25px;border:1px solid #6376b5;border-radius:8px;color:var(--blue);display:grid;place-items:center;font:11px var(--mono)}.topmeta{font:11px var(--mono);color:#777d89;letter-spacing:.08em}.spacer{flex:1}.topbtn,.navbtn{background:#171a20;border:1px solid #343945;border-radius:8px;padding:8px 12px;color:#c4c7ce;font-size:12px;cursor:pointer}.topbtn:hover,.navbtn:hover{border-color:#68779e;color:#fff}.pagecount{font:12px var(--mono);color:#a4a8b0;min-width:62px;text-align:center}main{position:relative;min-height:0;display:grid;place-items:center;padding:28px 40px}.slide{width:min(1180px,100%);height:min(100%,660px);aspect-ratio:16/9;display:none;position:relative;overflow:auto;padding:clamp(34px,5vw,74px);border:1px solid #ffffff0c;border-radius:18px;background:linear-gradient(138deg,#191c23,#14171d 63%,#171b24);box-shadow:0 30px 100px #0006}.slide.active{display:flex;flex-direction:column;animation:appear .3s ease both}@keyframes appear{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:none}}.slide:after{content:none}.kicker{font:11px var(--mono);color:var(--blue);letter-spacing:.16em;text-transform:uppercase}.title{font:600 clamp(34px,5vw,58px)/1.2 var(--sans);letter-spacing:-.035em;margin:20px 0 14px;max-width:900px;text-wrap:balance}.subtitle{font-size:clamp(15px,1.7vw,19px);line-height:1.7;color:#aeb2bc;max-width:760px}.slide-foot{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;border-top:1px solid #ffffff13;font:10px var(--mono);letter-spacing:.08em;color:#777d88}.big-no{position:absolute;right:8%;bottom:12%;font:clamp(100px,20vw,270px)/.8 var(--serif);font-weight:700;color:#ffffff05;letter-spacing:-.08em}.hero .title{font-size:clamp(48px,7.7vw,98px);max-width:780px;margin-top:auto}.hero .subtitle{font-size:20px;margin-bottom:28px}.hero .accent{color:var(--blue)}.hero-note{display:flex;align-items:center;gap:12px;font:11px var(--mono);color:#858a95}.hero-note:before{content:"";height:1px;width:36px;background:var(--blue)}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:26px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{position:relative;z-index:1;border:1px solid #ffffff13;background:#ffffff05;border-radius:8px;padding:20px 21px;min-height:130px}.card .num{font:11px var(--mono);color:var(--blue);letter-spacing:.1em}.card h3{font:600 18px/1.45 var(--sans);margin:10px 0 5px}.card p{font-size:14px;line-height:1.7;color:#a6aab3;margin:0}.call{margin-top:19px;padding:14px 17px;border-left:2px solid var(--blue);background:var(--blue-dim);border-radius:0 8px 8px 0;color:#dce3fa;font-size:14px;line-height:1.7}.quote{font:500 clamp(20px,2.8vw,32px)/1.65 var(--serif);max-width:930px;margin:auto 0;color:#e3e5e9}.quote em{color:var(--blue);font-style:normal}.steps{display:grid;gap:10px;margin-top:22px}.step{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:14px;padding:14px 16px;background:#ffffff05;border:1px solid #ffffff10;border-radius:10px}.step b{font:13px var(--mono);color:var(--blue)}.step span{font-size:15px;font-weight:600}.step small{font-size:12px;color:#8c929e}.prompt{margin-top:20px;border:1px solid #3c4350;border-radius:12px;background:#0e1015;overflow:hidden}.prompt-head{height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;background:#ffffff06;border-bottom:1px solid #ffffff10;font:10px var(--mono);color:#9298a3}.copy{border:1px solid #424957;background:#191d25;border-radius:6px;padding:4px 9px;font:10px var(--sans);cursor:pointer}.prompt pre{white-space:pre-wrap;margin:0;padding:17px 19px;font:clamp(11px,1.2vw,14px)/1.8 var(--mono);color:#d7dce6}.code{font:12px var(--mono);color:#d8deeb;background:#0d0f14;border:1px solid #333a46;border-radius:6px;padding:3px 7px}.sequence{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:25px}.sequence span:not(.arrow){padding:10px 13px;border:1px solid #353c49;border-radius:8px;background:#ffffff05;font-size:13px}.arrow{color:#64718e}.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:23px}.check{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid #ffffff12;border-radius:10px;background:#ffffff04;color:#c9cbd0;font-size:14px;line-height:1.65}.check i{flex:0 0 18px;height:18px;border:1px solid #7486bd;border-radius:5px;margin-top:2px}.result{display:flex;gap:12px;align-items:center;margin-top:20px;color:var(--mint);font-size:13px}.result:before{content:"✓";width:24px;height:24px;border:1px solid #5eaa91;border-radius:50%;display:grid;place-items:center;font-size:12px}.closing{font:600 clamp(34px,5.4vw,58px)/1.3 var(--sans);max-width:860px;margin:auto 0}.closing span{color:var(--blue)}.bottom{border-top:1px solid #ffffff0c;gap:14px}.progress{height:2px;background:#272b33;flex:1;border-radius:4px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .25s}.hint{font:10px var(--mono);color:#717782;white-space:nowrap}.overview{position:fixed;inset:0;z-index:10;background:#0d0f13f2;backdrop-filter:blur(15px);display:none;overflow:auto;padding:40px}.overview.open{display:block}.ov-head{display:flex;align-items:center;max-width:1200px;margin:0 auto 24px}.ov-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.thumb{aspect-ratio:16/9;border:1px solid #3a404c;background:#191c23;border-radius:9px;padding:15px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;color:#e9e9e7;text-align:left}.thumb:hover{border-color:var(--blue)}.thumb b{font:11px var(--mono);color:var(--blue)}.thumb span{font:600 16px/1.4 var(--serif)}.thumb small{font:10px var(--mono);color:#858b96}.toast{position:fixed;z-index:20;bottom:78px;left:50%;transform:translate(-50%,8px);opacity:0;transition:.2s;background:#252a34;border:1px solid #434b58;border-radius:8px;padding:8px 13px;font-size:12px;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}body.present .app{grid-template-rows:0 minmax(0,1fr) 0}.present .topbar,.present .bottom{opacity:0;pointer-events:none}.present main{padding:0}.present .slide{width:100%;height:100%;max-height:none;aspect-ratio:auto;border:0;border-radius:0;padding:clamp(36px,7vw,110px)}@media(max-width:700px){.app{grid-template-rows:54px minmax(0,1fr) 54px}.topbar,.bottom{padding:0 13px}.topmeta,.hint{display:none}main{padding:12px}.slide{height:100%;aspect-ratio:auto;padding:25px 21px;border-radius:12px}.title{font-size:37px}.hero .title{font-size:54px}.hero .subtitle{font-size:16px}.cols,.three,.checklist{grid-template-columns:1fr;gap:9px}.card{padding:14px;min-height:0}.card h3{margin:6px 0 3px;font-size:16px}.card p{font-size:12px}.step{grid-template-columns:30px 1fr;gap:9px;padding:11px}.step small{grid-column:2}.quote{font-size:21px}.slide-foot{margin-top:22px}.overview{padding:18px}.ov-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.thumb{padding:10px}.thumb span{font-size:13px}.pagecount{min-width:48px}.topbtn,.navbtn{padding:7px 9px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}@media print{html,body{height:auto;overflow:visible;background:#fff;color:#111}.app{display:block;height:auto;background:#fff}.topbar,.bottom,.overview,.toast{display:none!important}main{display:block;padding:0}.slide,.slide.active{display:flex!important;width:100%;height:100vh;max-height:none;aspect-ratio:auto;page-break-after:always;border:0;border-radius:0;background:#151820;color:#fff;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.slide:last-child{page-break-after:auto}}
-/* warm light presentation theme */
-:root{color-scheme:light;--bg:#f3f4f5;--ink:#17202b;--muted:#586474;--line:#d8dde4;--blue:#3157c8;--blue-dim:#eaf0ff;--mint:#14785e}
-html,body{background:#f3f4f5;color:#17202b}.app{background:linear-gradient(180deg,#f7f8fa 0%,#eef1f5 100%)}.topbar,.bottom{border-color:#dfe3e9}.brand{color:#18212d}.mark{border-color:#c2cbe2;color:#3157c8}.topmeta,.hint{color:#788391}.topbtn,.navbtn{background:#fff;border-color:#d4dae2;color:#344154}.topbtn:hover,.navbtn:hover{border-color:#8295c6;color:#1c2e5c}.pagecount{color:#596577}.slide{border-color:#e1e5eb;background:#fff;box-shadow:0 22px 70px #25334a14}.slide:after{border-color:#3157c812;box-shadow:0 0 0 45px #3157c806,0 0 0 95px #3157c804}.kicker{color:#3157c8}.title{color:#17202b}.subtitle{color:#596575}.slide-foot{border-color:#e1e5eb;color:#77818e}.big-no{color:#17202b08}.hero-note{color:#758090}.hero-note:before{background:#3157c8}.card{border-color:#e0e4ea;background:#fff}.card .num{color:#3157c8}.card h3{color:#1c2735}.card p{color:#596575}.call{border-color:#3157c8;background:#edf2ff;color:#283b68}.quote{color:#263244}.quote em{color:#3157c8}.step{background:#fff;border-color:#e0e4ea}.step b{color:#3157c8}.step span{color:#263244}.step small{color:#697587}.prompt{border-color:#d9dee7;background:#f8f9fb}.prompt-head{background:#eef1f5;border-color:#dfe3e9;color:#596575}.copy{background:#fff;border-color:#d4dae2;color:#344154}.prompt pre{color:#263244;background:#f8f9fb}.code{color:#263b77;background:#eef2fb;border-color:#d6deef}.sequence span:not(.arrow){border-color:#dce1e8;background:#fff;color:#273447}.arrow{color:#7588ba}.check{border-color:#dfe4eb;background:#fff;color:#344154}.check i{border-color:#8091be}.result{color:#14785e}.result:before{border-color:#68a891}.progress{background:#dfe3e9}.progress i{background:#3157c8}.overview{background:#f3f4f5f5}.thumb{border-color:#d9dee6;background:#fff;color:#253143}.thumb:hover{border-color:#3157c8}.thumb b{color:#3157c8}.thumb small{color:#798493}.toast{background:#fff;border-color:#d5dbe4;color:#263244;box-shadow:0 4px 18px #25334a18}
-.shot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px;min-height:0;flex:1}.shot-card{min-width:0;min-height:0;display:flex;flex-direction:column;border:1px solid #dfe4eb;border-radius:8px;background:#fff;overflow:hidden}.shot-card img{display:block;width:100%;height:0;min-height:0;flex:1;object-fit:contain;background:#f5f6f8;padding:7px}.shot-card figcaption{padding:9px 12px;border-top:1px solid #e5e8ed;font-size:12px;color:#536072;line-height:1.5}.shot-single{display:flex;align-items:center;justify-content:center;min-height:0;flex:1;margin-top:16px;border:1px solid #dfe4eb;border-radius:12px;background:#fff;padding:10px;overflow:hidden}.shot-single img{width:100%;height:100%;max-height:100%;object-fit:contain}
-@media(max-width:700px){.shot-grid{grid-template-columns:1fr;overflow:auto}.shot-card{min-height:190px}.shot-card img{height:auto;min-height:150px;flex:0 1 auto}.shot-single{min-height:200px}.shot-single img{height:auto;max-height:50vh}}
-@media print{.slide,.slide.active{background:#fff;color:#17202b;border:0}.slide-foot{color:#6b7481}.shot-card,.shot-single{break-inside:avoid}}
-.slide[data-title="TRAE 工作区与基本操作"] .steps,.slide[data-title="第一讲教学流程"] .steps{gap:6px;margin-top:10px}
-.slide[data-title="TRAE 工作区与基本操作"] .step,.slide[data-title="第一讲教学流程"] .step{padding:9px 13px}
-.slide[data-title="第一讲教学流程"] .title,.slide[data-title="从大语言模型到 Coding Agent"] .title,.slide[data-title="TRAE 环境问题排查"] .title,.slide[data-title="课堂应急预案"] .title{margin-top:10px;margin-bottom:8px}
-.slide[data-title="从大语言模型到 Coding Agent"] .cols,.slide[data-title="TRAE 环境问题排查"] .cols,.slide[data-title="课堂应急预案"] .cols{gap:9px;margin-top:12px}
-.slide[data-title="从大语言模型到 Coding Agent"] .card,.slide[data-title="TRAE 环境问题排查"] .card,.slide[data-title="课堂应急预案"] .card{min-height:0;padding:13px 16px}
-.slide[data-title="从大语言模型到 Coding Agent"] .card h3,.slide[data-title="TRAE 环境问题排查"] .card h3,.slide[data-title="课堂应急预案"] .card h3{margin:4px 0;font-size:16px}
-.slide[data-title="从大语言模型到 Coding Agent"] .card p,.slide[data-title="TRAE 环境问题排查"] .card p,.slide[data-title="课堂应急预案"] .card p{font-size:12px;line-height:1.5}
-
+:root{--red:#b51b24;--red-soft:#d8888c;--pale:#fcf8f8;--pale-2:#f8eaeb;--line:#ece5e5;--ink:#1d171b;--ink-2:#4f4a4d;--muted:#8b8184;--sans:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--mono:"IBM Plex Mono","SF Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#f7f5f5;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.app{width:100%;height:100%;display:grid;grid-template-rows:56px minmax(0,1fr) 54px;background:#f7f5f5}
+.topbar,.bottom{display:flex;align-items:center;padding:0 28px;background:#fff}
+.topbar{border-bottom:1px solid var(--line);gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--ink)}
+.mark{width:24px;height:24px;border-radius:4px;background:var(--red);color:#fff;display:grid;place-items:center;font:600 11px var(--mono)}
+.topmeta{font:10.5px var(--mono);color:var(--muted);letter-spacing:.1em}
+.spacer{flex:1}
+.topbtn,.navbtn{background:#fff;border:1px solid var(--line);border-radius:4px;padding:7px 12px;color:var(--ink-2);font-size:12px}
+.topbtn:hover,.navbtn:hover{border-color:var(--red-soft);color:var(--red)}
+.code{font:10px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 5px;background:#faf8f8;margin-left:2px}
+.pagecount{font:12px var(--mono);color:var(--red);min-width:64px;text-align:center}
+main{position:relative;min-height:0;display:grid;place-items:center;padding:26px 36px}
+.slide{width:min(1180px,100%);height:min(100%,664px);aspect-ratio:16/9;display:none;position:relative;overflow:auto;padding:clamp(28px,3.4vw,44px) clamp(36px,4.2vw,56px);background:#fff;border:1px solid var(--line);box-shadow:0 24px 70px rgba(29,23,27,.06)}
+.slide.active{display:flex;flex-direction:column;animation:appear .28s ease both}
+@keyframes appear{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.kicker{font:10.5px var(--mono);color:var(--red);letter-spacing:.16em;text-transform:uppercase}
+.title{font:700 clamp(24px,2.7vw,33px)/1.4 var(--sans);color:var(--ink);margin:8px 0 0;max-width:980px;text-wrap:balance}
+.title:after{content:"";display:block;width:64px;height:2px;background:var(--red);margin-top:12px}
+.lead{font-size:15px;line-height:1.8;color:var(--ink-2);margin:12px 0 0;max-width:900px}
+.subtitle{font-size:clamp(15px,1.55vw,18px);line-height:1.85;color:var(--ink-2);max-width:780px;margin:0}
+.hero{justify-content:center}
+.hero .kicker{font-size:12.5px;letter-spacing:.12em}
+.hero .title{font:900 clamp(42px,5.2vw,64px)/1.24 var(--sans);margin-top:24px;max-width:860px}
+.hero .title:after{width:120px;height:2px;margin-top:20px}
+.hero .subtitle{margin-top:24px;font-size:clamp(16px,1.85vw,20px);max-width:660px}
+.hero-note{margin-top:52px;font-size:13px;color:var(--ink-2)}
+.hero .slide-foot{display:none}
+.slide-foot{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;font:10.5px var(--mono);letter-spacing:.06em;color:var(--red)}
+.slide-foot span:last-child{white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--pale);padding:15px 18px;min-height:0}
+.card .num{font:10.5px var(--mono);color:var(--red);letter-spacing:.14em}
+.card h3{font:700 16px/1.5 var(--sans);color:var(--red);margin:5px 0 5px}
+.card p{font-size:13.5px;line-height:1.72;color:var(--ink);margin:5px 0 0}
+.card p:first-child{margin-top:0}
+code{font:12px var(--mono);color:var(--red);background:var(--pale-2);border-radius:3px;padding:1px 6px}
+.call{position:relative;margin-top:18px;padding:12px 19px;background:var(--pale-2);border:1px solid var(--red-soft);border-radius:10px;color:var(--red);font-size:13.5px;line-height:1.7;font-weight:600}
+.call:after{content:"";position:absolute;left:20px;bottom:-6px;width:10px;height:10px;background:var(--pale-2);border-left:1px solid var(--red-soft);border-bottom:1px solid var(--red-soft);transform:rotate(-45deg)}
+.steps{display:grid;margin-top:14px}
+.step{display:grid;grid-template-columns:52px 1fr auto;align-items:baseline;gap:16px;padding:11px 2px;border-bottom:1px solid #f3ecec}
+.step:last-child{border-bottom:0}
+.step b{font:12px var(--mono);color:var(--red)}
+.step span{font-size:15px;font-weight:700;color:var(--ink)}
+.step small{font-size:12px;color:var(--muted)}
+.prompt{margin-top:16px;border:1px solid var(--line);border-radius:4px;background:#fbf8f8;overflow:hidden}
+.prompt-head{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid var(--line);font:10.5px var(--mono);letter-spacing:.1em;color:var(--red)}
+.copy{border:1px solid var(--red-soft);background:#fff;color:var(--red);border-radius:3px;padding:3px 10px;font:11px var(--sans);font-weight:600}
+.copy:hover{background:var(--pale-2)}
+.prompt pre{white-space:pre-wrap;margin:0;padding:12px 16px 14px;font:clamp(11px,1.1vw,13px)/1.8 var(--mono);color:var(--ink)}
+.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 30px;margin-top:22px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;border-bottom:1px solid #f3ecec;color:var(--ink);font-size:13.5px;line-height:1.6}
+.check i{flex:0 0 16px;height:16px;border:1.5px solid var(--red-soft);border-radius:2px;margin-top:3px}
+/* figure-first layouts */
+.figrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px;margin-top:16px;flex:1;min-height:0}
+.figrow.sq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.figrow.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.figrow.rev .figbox{order:2}
+.figrow.rev .notes,.figrow.rev .side{order:1}
+.figbox{min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.figbox img{flex:1;min-height:0;width:100%;object-fit:contain;object-position:center;background:#fff;box-shadow:0 14px 36px rgba(29,23,27,.16)}
+.figbox figcaption{margin-top:9px;font:10.5px var(--mono);color:var(--muted);letter-spacing:.05em}
+.notes,.side{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.side .prompt{margin-top:0}
+.note b{display:block;font:700 14px/1.45 var(--sans);color:var(--red);margin-bottom:4px}
+.note p{margin:0;font-size:14px;line-height:1.7;color:var(--ink)}
+.notes.tight{gap:10px;justify-content:flex-start}
+.notes.tight .note b{font-size:13px;margin-bottom:2px}
+.notes.tight .note p{font-size:12.5px;line-height:1.6}
+.figbox.cover img{object-fit:cover}
+/* photo-led prep */
+.prepstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.prepstrip figure{margin:0;min-width:0}
+.prepstrip img{display:block;width:100%;height:160px;object-fit:cover;box-shadow:0 10px 26px rgba(29,23,27,.14)}
+.prepstrip figcaption{margin-top:7px;font-size:11.5px;line-height:1.5;color:var(--ink-2)}
+.prepstrip figcaption b{font:600 10px var(--mono);color:var(--red);letter-spacing:.08em;margin-right:6px}
+.prepcols{display:grid;grid-template-columns:1fr 1fr;gap:6px 40px;margin-top:16px}
+.prepgroup h3{font:700 13.5px var(--sans);color:var(--red);margin:0 0 6px}
+.prepgroup ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.prepgroup li{position:relative;padding-left:20px;font-size:12.8px;line-height:1.55;color:var(--ink)}
+.prepgroup li:before{content:"";position:absolute;left:0;top:3px;width:10px;height:10px;border:1.5px solid var(--red-soft);border-radius:2px}
+/* iteration before / after */
+.iterfig{display:flex;justify-content:center;gap:30px;margin-top:14px}
+.iterfig figure{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center}
+.iterfig img{display:block;width:210px;height:210px;object-fit:cover;border:1px solid #1d171b;box-shadow:0 10px 26px rgba(29,23,27,.14)}
+.iterfig .iterarrow{align-self:center;font:700 28px var(--sans);color:var(--red);margin-top:-22px}
+.iterfig figcaption{margin-top:7px;font-size:11.5px;color:var(--ink-2);text-align:center}
+.iterfig figcaption b{font:600 10px var(--mono);color:var(--red);letter-spacing:.08em;margin-right:6px}
+.iterprompts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.iterprompts .prompt{margin-top:0}
+.checklist.one{grid-template-columns:1fr;gap:0}
+.checklist.one .check{padding:9px 2px}
+.fig{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:14px}
+.fig .canvas{flex:1;min-height:0;display:grid;place-items:center}
+.fig .canvas svg{width:100%;height:100%;display:block}
+.fig figcaption,.figbox figcaption{margin-top:8px;font-size:12px;line-height:1.6;color:var(--ink-2)}
+.fig figcaption b,.figbox figcaption b{font:600 10.5px var(--mono);color:var(--red);letter-spacing:.1em;margin-right:8px}
+.git{display:flex;flex-direction:column;gap:16px;margin-top:14px;flex:1;min-height:0}
+.git .strip img{display:block;width:100%;height:auto;max-height:160px;object-fit:cover;object-position:top;box-shadow:0 10px 28px rgba(29,23,27,.14)}
+.git .strip figcaption{margin-top:8px;font-size:12px;color:var(--ink-2)}
+.git .strip figcaption b{font:600 10.5px var(--mono);color:var(--red);letter-spacing:.1em;margin-right:8px}
+.git .row{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:start}
+.git .row .prompt{margin-top:0}
+.dg text{font-family:var(--sans)}
+.dg .r{fill:var(--red)}
+.dg .m{fill:var(--muted)}
+.dg .mn{font-family:var(--mono)}
+.cover-mark{position:absolute;right:11%;top:50%;transform:translateY(-50%);width:136px;height:136px;border-radius:24px;background:var(--red);color:#fff;display:grid;place-items:center;font:900 62px/1 var(--sans)}
+.cover-strip{position:absolute;left:clamp(36px,4.2vw,56px);right:clamp(36px,4.2vw,56px);bottom:40px;height:112px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cover-strip figure{margin:0;position:relative;overflow:hidden;background:#1d171b}
+.cover-strip img{display:block;width:100%;height:100%;object-fit:cover}
+.cover-strip figcaption{position:absolute;left:0;bottom:0;padding:4px 9px;background:rgba(29,23,27,.72);color:#fff;font:10px var(--mono);letter-spacing:.1em}
+.bottom{border-top:1px solid var(--line);gap:14px}
+.progress{height:2px;background:#f0e6e7;flex:1;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
+.hint{font:10.5px var(--mono);color:var(--muted);white-space:nowrap}
+.overview{position:fixed;inset:0;z-index:10;background:rgba(247,245,245,.96);backdrop-filter:blur(12px);display:none;overflow:auto;padding:40px}
+.overview.open{display:block}
+.ov-head{display:flex;align-items:center;max-width:1200px;margin:0 auto 24px}
+.ov-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.thumb{aspect-ratio:16/9;border:1px solid var(--line);background:#fff;padding:14px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);text-align:left}
+.thumb:hover{border-color:var(--red)}
+.thumb b{font:10.5px var(--mono);color:var(--red)}
+.thumb span{font:700 15px/1.45 var(--sans)}
+.thumb small{font:10px var(--mono);color:var(--muted)}
+.toast{position:fixed;z-index:20;bottom:72px;left:50%;transform:translate(-50%,8px);opacity:0;transition:.2s;background:#fff;border:1px solid var(--red-soft);border-radius:4px;padding:8px 13px;font-size:12px;color:var(--red);pointer-events:none;box-shadow:0 6px 20px rgba(29,23,27,.1)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+body.present .app{grid-template-rows:0 minmax(0,1fr) 0}
+.present .topbar,.present .bottom{opacity:0;pointer-events:none}
+.present main{padding:0}
+.present .slide{width:100%;height:100%;max-height:none;aspect-ratio:auto;border:0;box-shadow:none;padding:clamp(40px,6vw,92px)}
+@media(max-width:700px){.app{grid-template-rows:50px minmax(0,1fr) 50px}.topbar,.bottom{padding:0 13px}.topmeta,.hint{display:none}main{padding:12px}.slide{height:100%;aspect-ratio:auto;padding:22px 18px}.title{font-size:23px}.hero .title{font-size:38px}.hero .subtitle{font-size:15px}.cols,.three,.checklist{grid-template-columns:1fr;gap:9px}.card{padding:13px 15px}.card p{font-size:12.5px}.step{grid-template-columns:42px 1fr;gap:10px;padding:9px 2px}.step small{grid-column:2}.overview{padding:18px}.ov-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.thumb{padding:10px}.thumb span{font-size:13px}.pagecount{min-width:48px}.topbtn,.navbtn{padding:6px 9px}.figrow,.figrow.sq,.figrow.rev{grid-template-columns:1fr;gap:14px}.figrow.rev .figbox{order:0}.figbox{min-height:34vh}.notes,.side{gap:10px}.note p{font-size:12.5px}.fig .canvas{min-height:32vh}}
+@media(max-width:700px){.prepstrip{grid-template-columns:1fr;gap:10px}.prepstrip img{height:140px}.prepcols{grid-template-columns:1fr;gap:10px}.iterfig{gap:12px}.iterfig img{width:140px;height:140px}.iterfig .iterarrow{font-size:22px;margin-top:-18px}.iterprompts{grid-template-columns:1fr}.notes.tight{gap:8px}.cover-strip{height:74px;bottom:16px;gap:6px}.cover-strip figcaption{font-size:8.5px;padding:3px 6px}.hero{padding-bottom:96px}.cover-mark{width:86px;height:86px;font-size:40px;right:7%;top:34%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@page{size:13.333in 7.5in;margin:0}
+@media print{html,body{height:auto;overflow:visible;background:#fff}.app{display:block;height:auto;background:#fff}.topbar,.bottom,.overview,.toast{display:none!important}main{display:block;padding:0}.slide,.slide.active{display:flex!important;flex-direction:column;width:100%;height:100vh;max-height:none;aspect-ratio:auto;page-break-after:always;border:0;box-shadow:none;background:#fff;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden}.slide:last-child{page-break-after:auto}.figrow,.fig,.prepstrip,.iterfig{break-inside:avoid}}
 </style></head>
 <body><div class="app">
 <header class="topbar"><div class="brand"><span class="mark">T</span><span>氛围编程实践课</span></div><span class="topmeta">TRAE 实践课 · 第一讲</span><span class="spacer"></span><button class="topbtn" id="overviewBtn">目录 <span class="code">O</span></button><button class="topbtn" id="presentBtn">演示 <span class="code">F</span></button><button class="topbtn" id="printBtn">导出 PDF</button></header>
 <main id="slides">
-<section class="slide hero active" data-title="看见可能"><div class="kicker">第 14 周 · 第一讲</div><h1 class="title">第一讲<br>看见可能</h1><p class="subtitle">第一讲：在 TRAE 中完成需求描述、代码生成、运行验证与版本管理。</p><div class="hero-note">通用人工智能创新实践课</div><div class="slide-foot"><span>通用人工智能创新实践课</span><span>100 分钟</span></div></section>
-<section class="slide" data-title="第一讲教学流程"><div class="kicker">课程安排 · 100 分钟</div><h2 class="title">第一讲教学流程</h2><div class="steps"><div class="step"><b>14:00</b><span>课堂活动 · 需求分享</span><small>8 分钟</small></div><div class="step"><b>14:08</b><span>概念 · 从大语言模型到 Coding Agent</span><small>12 分钟</small></div><div class="step"><b>14:20</b><span>演示 · 三个案例</span><small>15 分钟</small></div><div class="step"><b>14:35</b><span>原理 · 上下文与验证闭环</span><small>10 分钟</small></div><div class="step"><b>14:45</b><span>TRAE 上手 · 四步创建项目</span><small>20 分钟</small></div><div class="step"><b>15:05</b><span>贪吃蛇实战 · 打磨与调试</span><small>15 分钟</small></div><div class="step"><b>15:20</b><span>工程底线 · 解释与 Git</span><small>10 分钟</small></div><div class="step"><b>15:30</b><span>收尾 · 作品验收与选题作业</span><small>10 分钟</small></div></div><div class="slide-foot"><span>课程组织 · 第 14 周 · 2 学时</span><span>课堂流程</span></div></section>
-<section class="slide" data-title="本讲学习目标"><div class="kicker">课程目标</div><h2 class="title">本讲学习目标</h2><div class="cols three"><article class="card"><span class="num">01</span><h3>程序运行</h3><p>用 TRAE 根据需求描述生成并运行贪吃蛇程序。</p></article><article class="card"><span class="num">02</span><h3>功能修改</h3><p>提出自己的想法，观察改动，并亲手验证效果。</p></article><article class="card"><span class="num">03</span><h3>版本提交</h3><p>用 Git 留下第一个存档点，为团队项目做准备。</p></article></div><div class="call">完成标准：程序可以运行，能够说明一项修改，并提交 Git 版本记录。</div><div class="slide-foot"><span>课堂目标</span><span>01 — 13</span></div></section>
-<section class="slide" data-title="课前准备与课堂组织"><div class="kicker">课前准备 · 提前一天</div><h2 class="title">课前完成环境配置，课堂集中开展实践。</h2><div class="cols"><article class="card"><span class="num">学生准备</span><h3>设备与工作区</h3><p>笔记本电脑与电源；手机用于验证码；安装并登录 TRAE；安装 Git 并确认 <code>git --version</code> 有输出；创建空文件夹 <code>vibe-day1</code>，路径避免中文和空格。</p></article><article class="card"><span class="num">教师准备</span><h3>演示与兜底</h3><p>准备 macOS / Windows 安装包、备用热点、备用演示机和不超过 60 秒的离线录屏；备好白板笔、12 张卡片与计时器；提前 30 分钟测试投屏、网络与登录。</p></article></div><div class="call">提前一天收集“已完成安装 / 遇到的问题”。课堂只处理少量遗留安装问题，准备安装包的离线分发方式。</div><div class="slide-foot"><span>课前组织</span><span>教师 / 学生双清单</span></div></section>
-<section class="slide" data-title="课堂活动：需求提出与分析"><div class="kicker">14:00—14:08 · 课堂活动</div><h2 class="title">课堂活动：提出并分析软件需求。</h2><div class="steps"><div class="step"><b>01</b><span>举手投票，邀请三位同学说明需求</span><small>1 分钟 · 每人 20 秒</small></div><div class="step"><b>02</b><span>追问“目标用户”和“现在怎么解决？”</span><small>3 分钟 · 白板记录关键词</small></div><div class="step"><b>03</b><span>拍下白板，留到第 16 周回看</span><small>1 分钟 · 对照最终作品</small></div></div><div class="call">检查点：白板至少有 3 个点子关键词，并且每个都写清楚了“给谁用”。</div><div class="slide-foot"><span>课堂环节 01</span><span>8 分钟</span></div></section>
-<section class="slide" data-title="从大语言模型到 Coding Agent"><div class="kicker">14:08—14:20 · 概念讲授</div><h2 class="title">Coding Agent 把模型、工具和代码放进同一条工作流。</h2><div class="cols"><article class="card"><span class="num">传统编程</span><h3>人逐行写代码</h3><p>语法、框架、调试都要自己掌握。</p></article><article class="card"><span class="num">低代码 / 拖拽</span><h3>人拼装平台组件</h3><p>容易上手，但受平台提供的组件限制。</p></article><article class="card"><span class="num">代码补全</span><h3>AI 猜下一行</h3><p>人仍然负责主体代码和整体结构。</p></article><article class="card"><span class="num">Coding Agent</span><h3>人描述、验收、决策</h3><p>Agent 可以读写文件、执行命令、查看报错并迭代。</p></article></div><div class="call">大模型负责推理，智能体会调用工具，Coding Agent 把工具用于代码任务。自然语言描述意图，运行结果决定下一步。</div><div class="slide-foot"><span>课堂环节 02</span><span>12 分钟</span></div></section>
-<section class="slide" data-title="课堂实践要求"><div class="kicker">实践要求</div><h2 class="title">生成的代码须经运行、解释与验证。</h2><div class="cols three"><article class="card"><span class="num">01 · 运行</span><h3>生成的代码必须运行</h3><p>不凭聊天窗口判断完成，打开结果亲自检查。</p></article><article class="card"><span class="num">02 · 解释</span><h3>让 AI 解释它做了什么</h3><p>至少能说出一个函数或模块的作用。</p></article><article class="card"><span class="num">03 · 迭代</span><h3>一次只改一件事</h3><p>改完立刻验证，明确修改带来的影响。</p></article></div><div class="slide-foot"><span>课堂环节 02 · 黑板常驻</span><span>三条铁律</span></div></section>
-<section class="slide" data-title="案例演示：三个应用场景"><div class="kicker">14:20—14:35 · 案例演示</div><h2 class="title">观察应用结果，并分析实现过程。</h2><div class="steps"><div class="step"><b>01</b><span>贪吃蛇</span><small>5 分钟 · 从 Prompt 到可玩游戏</small></div><div class="step"><b>02</b><span>电商内容工作台</span><small>5 分钟 · 商品图、卖点到营销文案</small></div><div class="step"><b>03</b><span>个人主页并上线</span><small>5 分钟 · 生成、部署、手机访问</small></div></div><div class="call">演示卡住时切换提前录制的 40 秒视频，不现场等待。每个案例结束停 10 秒，听两种“下一步想怎么改”的回答。</div><div class="slide-foot"><span>课堂环节 03</span><span>15 分钟</span></div></section>
-<section class="slide" data-title="上下文、生成误差与能力边界"><div class="kicker">14:35—14:45 · 原理讲解</div><h2 class="title">理解四项基本原理与协作边界。</h2><div class="cols"><article class="card"><span class="num">01 · 上下文</span><h3>上下文</h3><p>AI 根据工作区和对话内容生成结果。用户需求及实现约束应明确说明。</p></article><article class="card"><span class="num">02 · 生成误差</span><h3>幻觉</h3><p>AI 可能自信地写出错误代码。运行结果与实际检查才是判断依据。</p></article><article class="card"><span class="num">03 · 验证流程</span><h3>验证闭环</h3><p>描述 → 生成 → 运行 → 观察 → 再描述。每轮限定一项修改。</p></article><article class="card"><span class="num">04 · 能力边界</span><h3>人的边界</h3><p>AI 不替你决定用户是谁、什么值得做；产品判断仍由你负责。</p></article></div><div class="slide-foot"><span>AI 负责怎么做，人负责做什么与是否正确</span><span>课堂环节 04</span></div></section>
-<section class="slide" data-title="TRAE 下载与安装截图"><div class="kicker">14:45 · TRAE 环境准备（1/4）</div><h2 class="title">下载并安装 TRAE。</h2><div class="shot-grid"><figure class="shot-card"><img src="assets/trae/step-01-download.png" alt="TRAE 官网下载页"><figcaption>官网选择下载入口，确认系统版本。国内网络访问 trae.com.cn，国际网络可用 trae.ai。</figcaption></figure><figure class="shot-card"><img src="assets/trae/step-02-install.png" alt="TRAE 安装界面"><figcaption>macOS 拖入 应用程序lications，Windows 运行安装程序。首次启动允许必要的文件夹权限。</figcaption></figure></div><div class="call">安装包较大，网络不稳定时由教师通过 U 盘或内网共享分发。</div><div class="slide-foot"><span>截图 01–02 · 下载、安装</span><span>课前完成，课上验收</span></div></section>
-<section class="slide" data-title="TRAE 登录与工作区截图"><div class="kicker">14:45 · TRAE 环境准备（2/4）</div><h2 class="title">登录后打开空项目文件夹。</h2><div class="shot-grid"><figure class="shot-card"><img src="assets/trae/step-03-login.png" alt="TRAE 登录页"><figcaption>按课堂要求选择个人用户，完成账号登录。国内版和国际版账号不通用。</figcaption></figure><figure class="shot-card"><img src="assets/trae/step-04-prompt.png" alt="TRAE 项目工作区与对话"><figcaption>打开 vibe-day1 文件夹，在 AI 面板发送 Prompt。检查文件树中是否出现 index.html。</figcaption></figure></div><div class="call">确认工作区路径、信任提示和文件树。新文件需要应用到本地后才会真正落盘。</div><div class="slide-foot"><span>截图 03–04 · 登录、任务描述</span><span>课前登录，课上跟做</span></div></section>
-<section class="slide" data-title="任务描述与验收标准"><div class="kicker">任务描述</div><h2 class="title">明确需求、验收标准与实现约束。</h2><div class="prompt"><div class="prompt-head"><span>复制到 TRAE 的 AI 面板</span><button class="copy" data-copy>复制任务描述</button></div><pre>在这个空文件夹里创建一个单文件 index.html，用 Canvas 实现贪吃蛇小游戏：
+<section class="slide hero active" data-title="做一个在线版贪吃蛇"><div class="kicker">第 14 周 · 第一讲</div><h1 class="title">第一讲<br>做一个在线版贪吃蛇</h1><p class="subtitle">在 TRAE 里写清需求、生成代码、在浏览器里跑通，改一版样式，再用 Git 存下第一个版本。下课之前，你会有一个自己亲手做出来的游戏。</p><div class="cover-mark">T</div><div class="cover-strip"><figure><img src="assets/photos/whiteboard.jpg" alt="课堂白板上的需求便签"><figcaption>01 需求 · 白板</figcaption></figure><figure><img src="assets/photos/coding-lab.jpg" alt="机房里的编程课堂"><figcaption>02 环境 · 机房</figcaption></figure><figure><img src="assets/trae/step-08-after.png" alt="浏览器里运行的贪吃蛇"><figcaption>03 作品 · 浏览器</figcaption></figure></div><div class="slide-foot"><span>通用人工智能创新实践课</span><span>第 14 周 · 2 学时</span></div></section>
+
+<section class="slide" data-title="一节课的完整链路"><h2 class="title">一节课的完整链路</h2><p class="lead">先看时间怎么分：哪一段讲原理，哪一段动手做，最后怎么收尾。</p><figure class="fig"><div class="canvas">
+<svg class="dg" viewBox="0 0 1200 400" role="img" aria-label="第一讲课堂时间轴">
+<g class="mn r" font-size="13">
+<text x="40" y="92">14:00</text><text x="129.6" y="92">14:08</text><text x="264" y="92">14:20</text><text x="432" y="92">14:35</text><text x="544" y="92">14:45</text><text x="768" y="92">15:05</text><text x="936" y="92">15:20</text><text x="1048" y="92">15:30</text><text x="1160" y="92" text-anchor="end">15:40</text>
+</g>
+<g stroke="#d8888c" stroke-width="1">
+<line x1="40" y1="100" x2="40" y2="112"/><line x1="129.6" y1="100" x2="129.6" y2="112"/><line x1="264" y1="100" x2="264" y2="112"/><line x1="432" y1="100" x2="432" y2="112"/><line x1="544" y1="100" x2="544" y2="112"/><line x1="768" y1="100" x2="768" y2="112"/><line x1="936" y1="100" x2="936" y2="112"/><line x1="1048" y1="100" x2="1048" y2="112"/><line x1="1160" y1="100" x2="1160" y2="112"/>
+</g>
+<g fill="#fcf8f8" stroke="#d8888c">
+<rect x="40" y="122" width="89.6" height="78"/><rect x="129.6" y="122" width="134.4" height="78"/><rect x="264" y="122" width="168" height="78"/><rect x="432" y="122" width="112" height="78"/><rect x="544" y="122" width="224" height="78"/><rect x="768" y="122" width="168" height="78"/><rect x="936" y="122" width="112" height="78"/><rect x="1048" y="122" width="112" height="78"/>
+</g>
+<g text-anchor="middle" font-weight="700" font-size="14.5" fill="#1d171b">
+<text x="84.8" y="157">课堂活动</text><text x="196.8" y="157">从大模型到</text><text x="348" y="168">三个案例演示</text><text x="488" y="157">上下文与</text><text x="656" y="157">TRAE 上手</text><text x="852" y="157">贪吃蛇实战</text><text x="992" y="157">工程底线</text><text x="1104" y="157">作品验收</text>
+</g>
+<g text-anchor="middle" font-size="12.5" fill="#4f4a4d">
+<text x="84.8" y="179">需求分享</text><text x="196.8" y="179" class="mn" font-size="11.5">Coding Agent</text><text x="488" y="179">验证闭环</text><text x="656" y="179">四步创建项目</text><text x="852" y="179">打磨与调试</text><text x="992" y="179" class="mn">解释与 Git</text><text x="1104" y="179">选题作业</text>
+</g>
+<g fill="none" stroke="#b51b24" stroke-width="1.5">
+<path d="M40 224 V236 H544 V224"/><path d="M544 224 V236 H896 V224"/><path d="M896 224 V236 H1160 V224"/>
+</g>
+<g text-anchor="middle">
+<text x="292" y="266" font-size="15" font-weight="700" fill="#b51b24">讲授 · 原理与演示</text>
+<text x="720" y="266" font-size="15" font-weight="700" fill="#b51b24">动手 · 环境与实战</text>
+<text x="1028" y="266" font-size="15" font-weight="700" fill="#b51b24">收束 · 工程与作业</text>
+<text x="292" y="288" font-size="12.5" fill="#8b8184" class="mn">14:00–14:45</text>
+<text x="720" y="288" font-size="12.5" fill="#8b8184" class="mn">14:45–15:20</text>
+<text x="1028" y="288" font-size="12.5" fill="#8b8184" class="mn">15:20–15:40</text>
+</g>
+<rect x="40" y="318" width="1120" height="54" fill="#f8eaeb" stroke="#d8888c"/>
+<text x="600" y="352" text-anchor="middle" font-size="15" font-weight="600" fill="#b51b24">每个环节都有可检查的产出：白板关键词、可运行的页面、一条 commit。</text>
+</svg>
+</div><figcaption><b>时间轴</b>八个环节，讲授、动手、收束三段推进。</figcaption></figure><div class="slide-foot"><span>课堂流程</span><span>02</span></div></section>
+
+<section class="slide" data-title="本讲学习目标"><h2 class="title">本讲学习目标</h2><figure class="fig"><div class="canvas">
+<svg class="dg" viewBox="0 0 1200 420" role="img" aria-label="三个学习目标：程序运行、功能修改、版本提交">
+<g>
+<rect x="40" y="12" width="340" height="296" fill="#fcf8f8"/>
+<text x="66" y="44" class="mn r" font-size="12">01</text>
+<text x="66" y="80" font-size="21" font-weight="700" fill="#1d171b">程序运行</text>
+<text x="66" y="112" font-size="14" fill="#4f4a4d">用 TRAE 按描述生成代码，</text>
+<text x="66" y="134" font-size="14" fill="#4f4a4d">并在浏览器里跑通。</text>
+<rect x="66" y="170" width="120" height="78" fill="#fff" stroke="#1d171b" stroke-width="1.8"/>
+<line x1="66" y1="188" x2="186" y2="188" stroke="#1d171b" stroke-width="1.6"/>
+<circle cx="76" cy="179" r="2.4" fill="#d8888c"/><circle cx="85" cy="179" r="2.4" fill="#d8888c"/>
+<rect x="80" y="200" width="14" height="14" fill="#b51b24"/><rect x="96" y="200" width="14" height="14" fill="#b51b24"/><rect x="96" y="216" width="14" height="14" fill="#b51b24"/>
+<circle cx="152" cy="214" r="6" fill="#d8888c"/>
+</g>
+<g>
+<rect x="430" y="12" width="340" height="296" fill="#fcf8f8"/>
+<text x="456" y="44" class="mn r" font-size="12">02</text>
+<text x="456" y="80" font-size="21" font-weight="700" fill="#1d171b">功能修改</text>
+<text x="456" y="112" font-size="14" fill="#4f4a4d">提出一个自己的想法，</text>
+<text x="456" y="134" font-size="14" fill="#4f4a4d">改完亲手验证效果。</text>
+<g stroke="#1d171b" stroke-width="1.8">
+<line x1="456" y1="186" x2="576" y2="186"/><line x1="456" y1="210" x2="576" y2="210"/><line x1="456" y1="234" x2="576" y2="234"/>
+</g>
+<circle cx="486" cy="186" r="6" fill="#b51b24"/><circle cx="546" cy="210" r="6" fill="#b51b24"/><circle cx="516" cy="234" r="6" fill="#b51b24"/>
+</g>
+<g>
+<rect x="820" y="12" width="340" height="296" fill="#fcf8f8"/>
+<text x="846" y="44" class="mn r" font-size="12">03</text>
+<text x="846" y="80" font-size="21" font-weight="700" fill="#1d171b">版本提交</text>
+<text x="846" y="112" font-size="14" fill="#4f4a4d">用 Git 留下第一个存档点，</text>
+<text x="846" y="134" font-size="14" fill="#4f4a4d">为团队项目做准备。</text>
+<g stroke="#1d171b" stroke-width="2" fill="none">
+<line x1="886" y1="166" x2="886" y2="248"/><path d="M886 208 H932 V188"/>
+</g>
+<circle cx="886" cy="170" r="6" fill="#b51b24"/><circle cx="886" cy="208" r="6" fill="#1d171b"/><circle cx="886" cy="248" r="6" fill="#b51b24"/><circle cx="932" cy="186" r="6" fill="#1d171b"/>
+</g>
+<g fill="none" stroke="#b51b24" stroke-width="2">
+<path d="M396 148 l14 14 l-14 14"/><path d="M786 148 l14 14 l-14 14"/>
+</g>
+<rect x="40" y="336" width="1120" height="56" fill="#f8eaeb" stroke="#d8888c"/>
+<text x="600" y="370" text-anchor="middle" font-size="16" font-weight="700" fill="#b51b24">完成标准：程序能运行 · 能说明一项修改 · Git 有一条提交</text>
+</svg>
+</div><figcaption><b>学习目标</b>三个目标对应三个可检查的产出。</figcaption></figure><div class="slide-foot"><span>课堂目标</span><span>03</span></div></section>
+
+<section class="slide" data-title="课前准备：学生与教师各做什么"><h2 class="title">课前准备：学生与教师各做什么</h2><p class="lead">把能提前做的事放到课前，课堂只处理少量遗留问题。</p><div class="prepstrip"><figure><img src="assets/photos/prep-laptop.jpg" alt="学生在教室用笔记本电脑"><figcaption><b>学生</b>电脑与电源，TRAE 已登录</figcaption></figure><figure><img src="assets/photos/coding-lab.jpg" alt="机房与开发环境"><figcaption><b>课堂</b>机房、网络与安装包提前就绪</figcaption></figure><figure><img src="assets/photos/workshop.jpg" alt="教师带学生讨论并记录"><figcaption><b>教师</b>白板、卡片与兜底录屏</figcaption></figure></div><div class="prepcols"><div class="prepgroup"><h3>学生 · 课前完成</h3><ul><li>笔记本与电源，手机能收验证码</li><li>TRAE 已安装并登录</li><li>Git 已安装，<code>git --version</code> 有输出</li><li>空文件夹 <code>vibe-day1</code>，路径不含中文</li></ul></div><div class="prepgroup"><h3>教师 · 课堂兜底</h3><ul><li>macOS / Windows 安装包与离线共享</li><li>备用热点与备用演示机</li><li>40–60 秒演示录屏，卡住就切</li><li>白板笔、12 张卡片与计时器</li></ul></div></div><div class="call">课前没做完的，前 5 分钟由助教集中处理；不要因为环境问题占用全班时间。</div><div class="slide-foot"><span>课前组织</span><span>04</span></div></section>
+
+<section class="slide" data-title="课堂活动：把需求说清楚"><h2 class="title">课堂活动：把需求说清楚</h2><p class="lead">先别急着写代码。把点子说出来，用三个问题把它问成一个真正的需求。</p><div class="figrow"><figure class="figbox"><img src="assets/photos/whiteboard.jpg" alt="课堂白板上的需求便签"><figcaption><b>实拍</b>课堂白板：点子先贴出来，再一条条追问。</figcaption></figure><div class="notes"><div class="note"><b>第一问：给谁用</b><p>同学、社团还是老师？用户越具体，需求越清楚。</p></div><div class="note"><b>第二问：解决什么</b><p>现在是怎么做的？哪一步最麻烦、最费时间？</p></div><div class="note"><b>第三问：值不值得做</b><p>一周用几次？能不能在一节课里做出第一版？</p></div><div class="note"><b>检查点</b><p>白板上至少 3 个关键词，每个都写清楚「给谁用」，拍照留到第 16 周回看。</p></div></div></div><div class="slide-foot"><span>课堂环节 01</span><span>05</span></div></section>
+
+<section class="slide" data-title="从大模型到 Coding Agent"><h2 class="title">从大模型到 Coding Agent</h2><p class="lead">从「猜下一行」到「把任务做完」，中间多了两样东西：能动手的工具，和一轮轮的验证。</p><figure class="fig"><div class="canvas">
+<svg class="dg" viewBox="0 0 1200 430" role="img" aria-label="从传统编程到 Coding Agent 的四个阶段">
+<defs><marker id="arr6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d8888c"/></marker></defs>
+<g>
+<rect x="24" y="12" width="270" height="312" fill="#fcf8f8" stroke="#ece5e5"/>
+<text x="46" y="42" class="mn r" font-size="12">阶段 01</text>
+<text x="46" y="80" font-size="20" font-weight="700" fill="#1d171b">传统编程</text>
+<text x="46" y="110" font-size="14" fill="#4f4a4d">人逐行写代码</text>
+<text x="46" y="132" font-size="14" fill="#4f4a4d">语法、框架、调试都要会</text>
+<g stroke-width="2">
+<line x1="46" y1="184" x2="166" y2="184" stroke="#b51b24"/>
+<line x1="46" y1="206" x2="136" y2="206" stroke="#1d171b"/>
+<line x1="46" y1="228" x2="156" y2="228" stroke="#1d171b"/>
+</g>
+</g>
+<g>
+<rect x="318" y="12" width="270" height="312" fill="#fcf8f8" stroke="#ece5e5"/>
+<text x="340" y="42" class="mn r" font-size="12">阶段 02</text>
+<text x="340" y="80" font-size="20" font-weight="700" fill="#1d171b">低代码拖拽</text>
+<text x="340" y="110" font-size="14" fill="#4f4a4d">人拼装平台组件</text>
+<text x="340" y="132" font-size="14" fill="#4f4a4d">容易上手，受组件限制</text>
+<g stroke="#d8888c" fill="#f8eaeb">
+<rect x="340" y="174" width="40" height="40"/><rect x="386" y="174" width="40" height="40"/><rect x="340" y="220" width="40" height="40"/>
+</g>
+<rect x="386" y="220" width="40" height="40" fill="#b51b24"/>
+</g>
+<g>
+<rect x="612" y="12" width="270" height="312" fill="#fcf8f8" stroke="#ece5e5"/>
+<text x="634" y="42" class="mn r" font-size="12">阶段 03</text>
+<text x="634" y="80" font-size="20" font-weight="700" fill="#1d171b">代码补全</text>
+<text x="634" y="110" font-size="14" fill="#4f4a4d">AI 猜下一行</text>
+<text x="634" y="132" font-size="14" fill="#4f4a4d">人仍负责主体结构</text>
+<g stroke-width="2">
+<line x1="634" y1="184" x2="754" y2="184" stroke="#1d171b"/>
+<line x1="634" y1="206" x2="724" y2="206" stroke="#1d171b"/>
+<line x1="634" y1="228" x2="714" y2="228" stroke="#8b8184" stroke-dasharray="5 4"/>
+</g>
+<path d="M716 222 l10 16 l-13 -4 Z" fill="#b51b24"/>
+</g>
+<g>
+<rect x="906" y="12" width="270" height="312" fill="#f8eaeb" stroke="#b51b24" stroke-width="1.6"/>
+<text x="928" y="42" class="mn r" font-size="12">阶段 04</text>
+<text x="928" y="80" font-size="20" font-weight="700" fill="#1d171b">Coding Agent</text>
+<text x="928" y="110" font-size="14" fill="#4f4a4d">人描述、验收、决策</text>
+<text x="928" y="132" font-size="14" fill="#4f4a4d">Agent 自己动手迭代</text>
+<rect x="928" y="168" width="180" height="92" fill="#1d171b"/>
+<text x="944" y="208" class="mn" font-size="18" fill="#d8888c">&gt;_</text>
+<text x="944" y="236" class="mn" font-size="11" fill="#8b8184">read · run · fix</text>
+</g>
+<line x1="24" y1="356" x2="1176" y2="356" stroke="#d8888c" stroke-width="1.5" marker-end="url(#arr6)"/>
+<text x="600" y="388" text-anchor="middle" font-size="14" fill="#8b8184">人写的代码越来越少，Agent 能做的事越来越多</text>
+<text x="600" y="414" text-anchor="middle" font-size="15" font-weight="700" fill="#b51b24">你的位置：描述目标 · 验收结果 · 决定下一步</text>
+</svg>
+</div><figcaption><b>演进</b>工具在变，人的判断始终是最后一关。</figcaption></figure><div class="slide-foot"><span>课堂环节 02</span><span>06</span></div></section>
+
+<section class="slide" data-title="三条铁律：运行、解释、迭代"><h2 class="title">三条铁律：运行、解释、迭代</h2><p class="lead">每次让 AI 改代码，都按这三步走一遍——跑起来、说明白、再改下一处。</p><figure class="fig"><div class="canvas">
+<svg class="dg" viewBox="0 0 1200 430" role="img" aria-label="运行、解释、迭代组成的验收闭环">
+<defs><marker id="arr7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b51b24"/></marker></defs>
+<text x="600" y="30" text-anchor="middle" font-size="15" fill="#4f4a4d">生成之后，必须真的跑起来</text>
+<circle cx="600" cy="118" r="62" fill="#fcf8f8" stroke="#b51b24" stroke-width="1.6"/>
+<text x="600" y="126" text-anchor="middle" font-size="22" font-weight="700" fill="#b51b24">运行</text>
+<circle cx="398" cy="318" r="62" fill="#fcf8f8" stroke="#b51b24" stroke-width="1.6"/>
+<text x="398" y="326" text-anchor="middle" font-size="22" font-weight="700" fill="#b51b24">解释</text>
+<circle cx="802" cy="318" r="62" fill="#fcf8f8" stroke="#b51b24" stroke-width="1.6"/>
+<text x="802" y="326" text-anchor="middle" font-size="22" font-weight="700" fill="#b51b24">迭代</text>
+<path d="M549 160 L441 264" fill="none" stroke="#b51b24" stroke-width="1.8" marker-end="url(#arr7)"/>
+<path d="M560 318 H642" fill="none" stroke="#b51b24" stroke-width="1.8" marker-end="url(#arr7)"/>
+<path d="M759 264 L651 160" fill="none" stroke="#b51b24" stroke-width="1.8" marker-end="url(#arr7)"/>
+<text x="318" y="322" text-anchor="end" font-size="15" fill="#1d171b">至少说出一个函数的作用</text>
+<text x="882" y="322" font-size="15" fill="#1d171b">一次只改一件事，改完再跑</text>
+<text x="600" y="412" text-anchor="middle" font-size="14" fill="#8b8184">每轮只改一件事，改完回到运行——这就是验收闭环。</text>
+</svg>
+</div><figcaption><b>铁律</b>黑板常驻：运行、解释、迭代，缺一不可。</figcaption></figure><div class="slide-foot"><span>课堂环节 02 · 黑板常驻</span><span>07</span></div></section>
+
+<section class="slide" data-title="案例一：贪吃蛇"><h2 class="title">案例一：贪吃蛇</h2><p class="lead">先看一个最小的完整作品：从一句需求，到浏览器里真的能玩。</p><div class="figrow sq"><figure class="figbox"><img src="assets/trae/step-05-run.png" alt="贪吃蛇游戏运行截图"><figcaption><b>案例 01</b>浏览器里运行的贪吃蛇</figcaption></figure><div class="notes"><div class="note"><b>一句话需求</b><p>在浏览器里做一个能玩的贪吃蛇：方向键控制，吃到食物加分，撞到就结束。</p></div><div class="note"><b>看什么</b><p>方向、计分、碰撞、重开——四项都能当场检查。</p></div><div class="note"><b>想一想</b><p>如果让你加一条规则，你会加什么？先把它说清楚，再动手。</p></div></div></div><div class="slide-foot"><span>课堂环节 03 · 案例 1/3</span><span>08</span></div></section>
+<section class="slide" data-title="案例二：电商内容工作台"><h2 class="title">案例二：电商内容工作台</h2><p class="lead">再看一个「输入一张图、输出一段文案」的工具，体会 AI 怎么把重复劳动接过去。</p><div class="figrow"><figure class="figbox"><img src="assets/demos/content-workbench.png" alt="电商内容工作台界面截图"><figcaption><b>案例 02</b>商品卖点 → 标题、正文与标签</figcaption></figure><div class="notes"><div class="note"><b>输入</b><p>一张商品图，加上几条卖点：降噪、续航、轻。</p></div><div class="note"><b>输出</b><p>标题、正文、标签一次生成，不满意可以换一版。</p></div><div class="note"><b>看什么</b><p>同一组卖点，换一种语气，文案会怎么变。</p></div></div></div><div class="slide-foot"><span>课堂环节 03 · 案例 2/3</span><span>09</span></div></section>
+<section class="slide" data-title="案例三：个人主页并上线"><h2 class="title">案例三：个人主页并上线</h2><p class="lead">最后看一个「能发给别人」的作品：生成只是开始，上线才算完成。</p><div class="figrow rev"><figure class="figbox"><img src="assets/demos/portfolio.png" alt="个人主页界面截图"><figcaption><b>案例 03</b>一页纸的个人主页</figcaption></figure><div class="notes"><div class="note"><b>一页纸</b><p>我是谁、做过什么、怎么联系，三件事说清楚。</p></div><div class="note"><b>上线</b><p>生成、部署、手机打开——从「能看」到「能发给别人」。</p></div><div class="note"><b>看什么</b><p>页面上的每一块，都能对应回一句需求。</p></div></div></div><div class="slide-foot"><span>课堂环节 03 · 案例 3/3</span><span>10</span></div></section>
+
+<section class="slide" data-title="上下文、幻觉与验证闭环"><h2 class="title">上下文、幻觉与验证闭环</h2><p class="lead">四条原理，解释 AI 为什么会写错，以及为什么人必须站在最后一关。</p><figure class="fig"><div class="canvas">
+<svg class="dg" viewBox="0 0 1200 430" role="img" aria-label="四项基本原理：上下文、幻觉、验证闭环、人的边界">
+<g stroke="#d8888c" stroke-width="1.5">
+<line x1="390" y1="142" x2="522" y2="188"/><line x1="810" y1="142" x2="678" y2="188"/><line x1="390" y1="286" x2="522" y2="240"/><line x1="810" y1="286" x2="678" y2="240"/>
+</g>
+<circle cx="390" cy="142" r="3" fill="#b51b24"/><circle cx="810" cy="142" r="3" fill="#b51b24"/><circle cx="390" cy="286" r="3" fill="#b51b24"/><circle cx="810" cy="286" r="3" fill="#b51b24"/>
+<circle cx="600" cy="214" r="84" fill="#f8eaeb" stroke="#b51b24" stroke-width="1.6"/>
+<text x="600" y="205" text-anchor="middle" font-size="20" font-weight="700" fill="#b51b24">AI 生成</text>
+<text x="600" y="234" text-anchor="middle" font-size="20" font-weight="700" fill="#1d171b">你验收</text>
+<g transform="translate(60,30)">
+<rect width="330" height="112" fill="#fcf8f8"/>
+<text x="22" y="32" font-size="17" font-weight="700" fill="#b51b24">上下文</text>
+<text x="22" y="58" font-size="14" fill="#1d171b">依据工作区与对话生成</text>
+<text x="22" y="80" font-size="14" fill="#1d171b">需求与约束要说清楚</text>
+</g>
+<g transform="translate(810,30)">
+<rect width="330" height="112" fill="#fcf8f8"/>
+<text x="22" y="32" font-size="17" font-weight="700" fill="#b51b24">幻觉</text>
+<text x="22" y="58" font-size="14" fill="#1d171b">可能自信地写出错误代码</text>
+<text x="22" y="80" font-size="14" fill="#1d171b">运行结果才是判断依据</text>
+</g>
+<g transform="translate(60,286)">
+<rect width="330" height="112" fill="#fcf8f8"/>
+<text x="22" y="32" font-size="17" font-weight="700" fill="#b51b24">验证闭环</text>
+<text x="22" y="58" font-size="14" fill="#1d171b">描述 → 生成 → 运行 → 观察</text>
+<text x="22" y="80" font-size="14" fill="#1d171b">每轮只限定一项修改</text>
+</g>
+<g transform="translate(810,286)">
+<rect width="330" height="112" fill="#fcf8f8"/>
+<text x="22" y="32" font-size="17" font-weight="700" fill="#b51b24">人的边界</text>
+<text x="22" y="58" font-size="14" fill="#1d171b">用户是谁、什么值得做</text>
+<text x="22" y="80" font-size="14" fill="#1d171b">由你决定，不交给 AI</text>
+</g>
+</svg>
+</div><figcaption><b>原理</b>AI 负责生成，你负责验收；判断力是这堂课真正要练的东西。</figcaption></figure><div class="slide-foot"><span>课堂环节 04</span><span>09</span></div></section>
+
+<section class="slide" data-title="把需求写成可验收的任务描述"><h2 class="title">把需求写成可验收的任务描述</h2><div class="prompt"><div class="prompt-head"><span>复制到 TRAE 的 AI 面板</span><button class="copy" data-copy>复制任务描述</button></div><pre>在这个空文件夹里创建一个单文件 index.html，用 Canvas 实现贪吃蛇小游戏：
 1. 方向键控制移动，吃到食物加 1 分；
 2. 撞墙或撞到自己就游戏结束；
 3. 有「重新开始」按钮；
 4. 蛇和食物颜色明显区分；
-5. 代码加中文注释，不引入外部依赖。</pre></div><div class="cols three"><article class="card"><span class="num">目标</span><p>做一个贪吃蛇小游戏。</p></article><article class="card"><span class="num">标准</span><p>方向、计分、碰撞、重开都能检查。</p></article><article class="card"><span class="num">边界</span><p>单文件、中文注释、没有外部依赖。</p></article></div><div class="slide-foot"><span>Prompt = 目标 + 验收标准 + 边界</span><span>06 — 13</span></div></section>
-<section class="slide" data-title="TRAE 环境问题排查"><div class="kicker">TRAE 环境 · 问题排查</div><h2 class="title">环境问题按现象快速排查。</h2><div class="cols"><article class="card"><h3>打不开 / 下载慢</h3><p>切换热点，使用课前准备与课堂组织的安装包。</p></article><article class="card"><h3>macOS 安全提示</h3><p>系统设置 → 隐私与安全性 → 仍要打开。</p></article><article class="card"><h3>验证码收不到</h3><p>检查登录站点，改用可用的登录方式。</p></article><article class="card"><h3>AI 转圈或报错</h3><p>检查网络与额度，重新开会话或选可用模型。</p></article><article class="card"><h3>生成后文件不存在</h3><p>点应用，并确认 TRAE 打开的是目标文件夹。</p></article><article class="card"><h3>预览白屏 / 404</h3><p>确认文件名 index.html，用浏览器直接打开。</p></article></div><div class="slide-foot"><span>优先检查环境、登录、工作区与预览路径</span><span>讲师速查</span></div></section>
-<section class="slide" data-title="贪吃蛇第一版与运行截图"><div class="kicker">15:05 · 贪吃蛇实践（1/3）</div><h2 class="title">先完成基础功能，再开展个性化修改。</h2><div class="shot-grid"><figure class="shot-card"><img src="assets/trae/step-07-before.png" alt="贪吃蛇第一版"><figcaption>第一版：黑底、基础方块。先让核心规则正确运行。</figcaption></figure><figure class="shot-card"><img src="assets/trae/step-05-run.png" alt="贪吃蛇运行截图"><figcaption>运行验收：方向键控制、吃到食物加分、撞墙或撞到自己结束、重新开始。</figcaption></figure></div><div class="call">实战任务：每位同学至少提出一个自己的改动。没跑通时，先集中排查安装、登录、工作区和预览。</div><div class="slide-foot"><span>截图 05 / 07 · 运行与第一版</span><span>课堂环节 06</span></div></section>
-<section class="slide" data-title="贪吃蛇样式修改"><div class="kicker">15:05 · 贪吃蛇实践（2/3）</div><h2 class="title">分阶段完成界面、交互与设备适配。</h2><div class="shot-grid"><figure class="shot-card"><img src="assets/trae/step-07-before.png" alt="打磨前贪吃蛇"><figcaption>打磨前：能运行，视觉与反馈较简单。</figcaption></figure><figure class="shot-card"><img src="assets/trae/step-08-after.png" alt="打磨后贪吃蛇"><figcaption>打磨后：渐变蛇身、网格背景和更醒目的食物。</figcaption></figure></div><div class="cols three"><article class="card"><span class="num">01 · 界面</span><p>渐变蛇身、发光食物、淡网格、大号分数。</p></article><article class="card"><span class="num">02 · 交互</span><p>每得 5 分加速 10%，上限两倍；加入暂停。</p></article><article class="card"><span class="num">03 · 设备适配</span><p>画布缩放、触屏滑动、最高分本地保存。</p></article></div><div class="slide-foot"><span>截图 07–08 · 打磨前后</span><span>每轮运行并存档</span></div></section>
-<section class="slide" data-title="贪吃蛇迭代 Prompt"><div class="kicker">任务描述示例 · 功能迭代</div><h2 class="title">迭代任务的描述方式。</h2><div class="prompt"><div class="prompt-head"><span>视觉修改</span><button class="copy" data-copy>复制</button></div><pre>只改样式，不要动游戏逻辑：蛇身改为深到浅的渐变色，蛇头最亮；食物换成带光晕的红色圆点；背景加淡网格；分数放大并放在左上角。改完告诉我具体改了哪些内容。</pre></div><div class="prompt"><div class="prompt-head"><span>机制修改</span><button class="copy" data-copy>复制</button></div><pre>每得 5 分，蛇的移动速度加快 10%，最快不超过初始速度的 2 倍。增加空格键暂停/继续。不要破坏已有的碰撞与计分逻辑。完成后说明改动并列出验证步骤。</pre></div><div class="slide-foot"><span>可复制任务描述 · 限定范围并要求说明</span><span>课堂实践材料</span></div></section>
-<section class="slide" data-title="使用控制台进行错误排查"><div class="kicker">调试 · 控制台信息</div><h2 class="title">查看控制台首条错误信息。</h2><div class="shot-single"><img src="assets/trae/step-09-console.png" alt="浏览器 Console 错误排查截图"></div><div class="call">五步调试：描述现象 → 按 F12 → 复制完整报错与行号 → 要求 AI 给最小修改 → 刷新验证并 commit。不要一遇到白屏就重写整个文件。</div><div class="slide-foot"><span>截图 09 · 浏览器 Console</span><span>最小修复，重新验证</span></div></section>
-<section class="slide" data-title="让 AI 解释并保存 Git 版本"><div class="kicker">15:20 · 工程实践</div><h2 class="title">理解代码修改，并提交版本记录。</h2><div class="cols"><article class="card"><span class="num">先理解</span><h3>让 AI 解释代码</h3><p>“暂不修改代码。请逐个说明本文件中函数的作用，并指出一处可能存在问题的代码及原因。”</p></article><article class="card"><span class="num">再存档</span><h3>Git 三步</h3><p>在 TRAE 内置终端依次运行 init、add、commit，并用 log 查看记录。</p></article></div><div class="prompt"><div class="prompt-head"><span>终端 · 第一个 commit</span><button class="copy" data-copy>复制命令</button></div><pre>git init
+5. 代码加中文注释，不引入外部依赖。</pre></div><div class="cols three" style="margin-top:16px"><article class="card"><span class="num">目标</span><p>做一个贪吃蛇小游戏。</p></article><article class="card"><span class="num">标准</span><p>方向、计分、碰撞、重开都能检查。</p></article><article class="card"><span class="num">边界</span><p>单文件、中文注释、没有外部依赖。</p></article></div><div class="call">目标 + 验收标准 + 边界，一次说清；每轮只改一件事。</div><div class="slide-foot"><span>任务描述</span><span>10</span></div></section>
+
+<section class="slide" data-title="第一步：下载 TRAE"><h2 class="title">第一步：下载 TRAE</h2><div class="figrow"><figure class="figbox"><img src="assets/trae/step-01-download.png" alt="TRAE 官网下载页"><figcaption><b>图 01</b>官网下载页</figcaption></figure><div class="notes"><div class="note"><b>下载入口</b><p>国内网络用 trae.com.cn，国际网络用 trae.ai，按课堂要求选一个。</p></div><div class="note"><b>选对版本</b><p>macOS 区分 Apple 芯片与 Intel；Windows 选 64 位安装包。</p></div><div class="note"><b>安装包较大</b><p>网络不稳时用 U 盘或内网共享，课前完成下载。</p></div></div></div><div class="slide-foot"><span>环境准备 1/4</span><span>11</span></div></section>
+
+<section class="slide" data-title="第二步：安装 TRAE"><h2 class="title">第二步：安装 TRAE</h2><div class="figrow rev"><figure class="figbox"><img src="assets/trae/step-02-install.png" alt="TRAE 安装界面"><figcaption><b>图 02</b>macOS 安装界面</figcaption></figure><div class="notes"><div class="note"><b>macOS</b><p>把 TRAE 图标拖进「应用程序」文件夹。</p></div><div class="note"><b>Windows</b><p>运行下载的安装程序，按提示完成即可。</p></div><div class="note"><b>首次启动</b><p>允许必要的文件夹访问权限，否则后续无法读写项目。</p></div></div></div><div class="slide-foot"><span>环境准备 2/4</span><span>12</span></div></section>
+
+<section class="slide" data-title="第三步：登录账号"><h2 class="title">第三步：登录账号</h2><div class="figrow"><figure class="figbox"><img src="assets/trae/step-03-login.png" alt="TRAE 登录页"><figcaption><b>图 03</b>登录页</figcaption></figure><div class="notes"><div class="note"><b>账号登录</b><p>选择个人用户，按课堂要求完成登录。</p></div><div class="note"><b>两套站点</b><p>国内版和国际版账号不通用，别两边混用。</p></div><div class="note"><b>登录之后</b><p>进入欢迎页，确认网络和账号都已就绪。</p></div></div></div><div class="slide-foot"><span>环境准备 3/4</span><span>13</span></div></section>
+
+<section class="slide" data-title="第四步：打开项目文件夹"><h2 class="title">第四步：打开项目文件夹</h2><div class="figrow rev"><figure class="figbox"><img src="assets/trae/step-04-prompt.png" alt="TRAE 项目工作区与对话面板"><figcaption><b>图 04</b>项目工作区与 AI 面板</figcaption></figure><div class="notes"><div class="note"><b>打开文件夹</b><p>选择课前建好的 vibe-day1，并信任该文件夹。</p></div><div class="note"><b>发送任务</b><p>在 AI 面板粘贴任务描述，选择可用的模型。</p></div><div class="note"><b>点「应用」</b><p>生成的 index.html 应用到本地后，才真正落盘。</p></div></div></div><div class="slide-foot"><span>环境准备 4/4</span><span>14</span></div></section>
+
+<section class="slide" data-title="环境问题按顺序排查"><h2 class="title">环境问题按顺序排查</h2><p class="lead">按这个顺序往下查，大多数问题在前两步就能解决，不必重装。</p><figure class="fig"><div class="canvas">
+<svg class="dg" viewBox="0 0 1200 390" role="img" aria-label="环境问题排查顺序：环境、登录、工作区、预览">
+<g>
+<rect x="24" y="18" width="260" height="300" fill="#fcf8f8"/>
+<text x="46" y="50" class="mn r" font-size="11">STEP 01</text>
+<text x="46" y="92" font-size="20" font-weight="700" fill="#1d171b">环境</text>
+<text x="46" y="128" font-size="14" fill="#4f4a4d">打不开 / 下载慢</text>
+<line x1="46" y1="160" x2="262" y2="160" stroke="#ece5e5"/>
+<text x="46" y="192" font-size="13.5" font-weight="700" fill="#b51b24">换热点，用课前</text>
+<text x="46" y="214" font-size="13.5" font-weight="700" fill="#b51b24">准备的安装包</text>
+</g>
+<g>
+<rect x="324" y="18" width="260" height="300" fill="#fcf8f8"/>
+<text x="346" y="50" class="mn r" font-size="11">STEP 02</text>
+<text x="346" y="92" font-size="20" font-weight="700" fill="#1d171b">登录</text>
+<text x="346" y="128" font-size="14" fill="#4f4a4d">验证码收不到</text>
+<line x1="346" y1="160" x2="562" y2="160" stroke="#ece5e5"/>
+<text x="346" y="192" font-size="13.5" font-weight="700" fill="#b51b24">检查站点，换一</text>
+<text x="346" y="214" font-size="13.5" font-weight="700" fill="#b51b24">种登录方式</text>
+</g>
+<g>
+<rect x="624" y="18" width="260" height="300" fill="#fcf8f8"/>
+<text x="646" y="50" class="mn r" font-size="11">STEP 03</text>
+<text x="646" y="92" font-size="20" font-weight="700" fill="#1d171b">工作区</text>
+<text x="646" y="128" font-size="14" fill="#4f4a4d">生成后文件不存在</text>
+<line x1="646" y1="160" x2="862" y2="160" stroke="#ece5e5"/>
+<text x="646" y="192" font-size="13.5" font-weight="700" fill="#b51b24">点「应用」，确认</text>
+<text x="646" y="214" font-size="13.5" font-weight="700" fill="#b51b24">打开的是目标文件夹</text>
+</g>
+<g>
+<rect x="924" y="18" width="260" height="300" fill="#fcf8f8"/>
+<text x="946" y="50" class="mn r" font-size="11">STEP 04</text>
+<text x="946" y="92" font-size="20" font-weight="700" fill="#1d171b">预览路径</text>
+<text x="946" y="128" font-size="14" fill="#4f4a4d">白屏 / 404</text>
+<line x1="946" y1="160" x2="1162" y2="160" stroke="#ece5e5"/>
+<text x="946" y="192" font-size="13.5" font-weight="700" fill="#b51b24">确认 index.html，</text>
+<text x="946" y="214" font-size="13.5" font-weight="700" fill="#b51b24">直接用浏览器打开</text>
+</g>
+<g fill="none" stroke="#b51b24" stroke-width="2">
+<path d="M294 166 l16 14 l-16 14"/><path d="M594 166 l16 14 l-16 14"/><path d="M894 166 l16 14 l-16 14"/>
+</g>
+<text x="600" y="362" text-anchor="middle" font-size="14" fill="#8b8184">按顺序往下查，先排除上一步再走下一步。</text>
+</svg>
+</div><figcaption><b>速查</b>四步走完还没好，再考虑重开会话或换模型。</figcaption></figure><div class="slide-foot"><span>环境排查 · 讲师速查</span><span>15</span></div></section>
+
+<section class="slide" data-title="先跑通，再打磨"><h2 class="title">先跑通，再打磨</h2><div class="figrow sq"><figure class="figbox"><img src="assets/trae/step-07-before.png" alt="贪吃蛇第一版界面"><figcaption><b>图 07</b>第一版：黑底、基础方块</figcaption></figure><div class="notes"><div class="note"><b>先跑通</b><p>核心规则正确比好看重要，第一版只要能玩。</p></div><div class="note"><b>四项规则</b><p>移动、计分、碰撞、重开，逐项亲手验证。</p></div><div class="note"><b>别急着美化</b><p>样式留到下一轮，一次只改一件事。</p></div></div></div><div class="slide-foot"><span>贪吃蛇实践 1/3</span><span>16</span></div></section>
+
+<section class="slide" data-title="运行验收四项"><h2 class="title">运行验收四项</h2><div class="figrow sq rev"><figure class="figbox"><img src="assets/trae/step-05-run.png" alt="贪吃蛇运行截图"><figcaption><b>图 05</b>浏览器里运行</figcaption></figure><div class="notes"><div class="note"><b>方向键</b><p>控制上下左右，蛇不能原地掉头。</p></div><div class="note"><b>计分</b><p>吃到食物加 1 分，食物随机刷新。</p></div><div class="note"><b>结束</b><p>撞墙或撞到自己，出现结束提示。</p></div><div class="note"><b>重开</b><p>「重新开始」按钮能恢复初始状态。</p></div></div></div><div class="slide-foot"><span>贪吃蛇实践 2/3</span><span>17</span></div></section>
+
+<section class="slide" data-title="打磨后：视觉、机制与适配"><h2 class="title">打磨后：视觉、机制与适配</h2><div class="figrow sq"><figure class="figbox"><img src="assets/trae/step-08-after.png" alt="打磨后的贪吃蛇界面"><figcaption><b>图 08</b>打磨后：渐变蛇身与网格</figcaption></figure><div class="notes"><div class="note"><b>界面</b><p>渐变蛇身、发光食物、淡网格、大号分数。</p></div><div class="note"><b>机制</b><p>每 5 分加速 10%，上限两倍；空格暂停。</p></div><div class="note"><b>适配</b><p>画布缩放、触屏滑动、最高分本地保存。</p></div></div></div><div class="slide-foot"><span>贪吃蛇实践 3/3</span><span>18</span></div></section>
+
+<section class="slide" data-title="迭代任务怎么说"><h2 class="title">迭代任务怎么说</h2><p class="lead">先看一眼改完之后的样子，再学怎么把这两步说成两句可执行的话。</p><div class="iterfig"><figure><img src="assets/trae/step-07-before.png" alt="第一版贪吃蛇界面"><figcaption><b>改样式前</b>黑底、基础方块，先确保能玩</figcaption></figure><span class="iterarrow" aria-hidden="true">→</span><figure><img src="assets/trae/step-08-after.png" alt="打磨后的贪吃蛇界面"><figcaption><b>改样式后</b>渐变蛇身、发光食物、淡网格</figcaption></figure></div><div class="iterprompts"><div class="prompt"><div class="prompt-head"><span>视觉修改</span><button class="copy" data-copy>复制</button></div><pre>只改样式，不要动游戏逻辑：蛇身改为深到浅的渐变色，蛇头最亮；食物换成带光晕的红色圆点；背景加淡网格；分数放大并放在左上角。改完告诉我具体改了哪些内容。</pre></div><div class="prompt"><div class="prompt-head"><span>机制修改</span><button class="copy" data-copy>复制</button></div><pre>每得 5 分，蛇的移动速度加快 10%，最快不超过初始速度的 2 倍。增加空格键暂停/继续。不要破坏已有的碰撞与计分逻辑。完成后说明改动并列出验证步骤。</pre></div></div><div class="call">限定范围 + 要求说明 = 可验证的迭代；改完马上回到浏览器里跑一遍。</div><div class="slide-foot"><span>课堂实践材料 · 迭代 Prompt</span><span>19</span></div></section>
+
+<section class="slide" data-title="看控制台的第一条报错"><h2 class="title">看控制台的第一条报错</h2><div class="figrow"><figure class="figbox"><img src="assets/trae/step-09-console.png" alt="浏览器 Console 错误排查截图"><figcaption><b>图 09</b>浏览器 Console</figcaption></figure><div class="notes"><div class="note"><b>先看第一条</b><p>白屏或不响应，按 F12 打开 Console，从最上面的红色报错读起。</p></div><div class="note"><b>复制完整信息</b><p>带上文件名与行号交给 AI，别只说「报错了」。</p></div><div class="note"><b>最小修改</b><p>要求只改一处，刷新验证后再 commit。</p></div></div></div><div class="slide-foot"><span>调试 · 截图 09</span><span>20</span></div></section>
+
+<section class="slide" data-title="理解代码，提交第一个版本"><h2 class="title">理解代码，提交第一个版本</h2><div class="git"><figure class="strip"><img src="assets/trae/step-06-git-strip.png" alt="git log 提交记录截图"><figcaption><b>图 06</b>第一次提交：一条干净的 commit 记录</figcaption></figure><div class="row"><div class="notes" style="justify-content:flex-start"><div class="note"><b>先理解</b><p>「暂不修改代码。请逐个说明本文件中函数的作用，并指出一处可能有问题的代码。」</p></div><div class="note"><b>再存档</b><p>在 TRAE 内置终端依次运行这四行，最后一行用来确认记录。</p></div></div><div class="prompt"><div class="prompt-head"><span>终端 · 第一个 commit</span><button class="copy" data-copy>复制命令</button></div><pre>git init
 git add .
 git commit -m "feat: 贪吃蛇课堂实践"
-git log --oneline</pre></div><div class="shot-single" style="max-height:190px"><img src="assets/trae/step-06-git.png" alt="git log 提交记录截图"></div><div class="slide-foot"><span>截图 06 · Git 记录</span><span>init → add → commit</span></div></section>
-<section class="slide" data-title="收尾与选题作业"><div class="kicker">15:30 · 总结与作业</div><h2 class="title">完成课堂验收并提交课后选题。</h2><div class="cols"><article class="card"><span class="num">下课验收</span><h3>三样交付</h3><p>可运行的贪吃蛇；Git 有一条 commit；提交三个选题方向。</p></article><article class="card"><span class="num">下节课预告</span><h3>从自己能玩到别人能用</h3><p>下一节课将完成立项卡、原型与仓库骨架。</p></article></div><div class="prompt"><div class="prompt-head"><span>选题卡 · 每人提交 3 条</span><button class="copy" data-copy>复制选题模板</button></div><pre>我想做一个【什么】，给【谁】用，解决【什么问题】。
-它需要【文本 / 图片 / 语音 / 工具调用】能力。</pre></div><div class="call">选题选题示例：实验报告格式整理；社团活动报名与海报生成；错题拍照整理成复习清单。</div><div class="slide-foot"><span>课堂环节 08 · 作业与下节课衔接</span><span>10 分钟</span></div></section>
-<section class="slide" data-title="学生操作卡"><div class="kicker">学生操作清单</div><h2 class="title">课堂实践操作清单</h2><div class="checklist"><div class="check"><i></i><span>确认 TRAE 已登录，打开 vibe-day1 并信任文件夹</span></div><div class="check"><i></i><span>发送 Prompt 1，应用生成的 index.html</span></div><div class="check"><i></i><span>浏览器运行，检查方向、计分、碰撞与重开</span></div><div class="check"><i></i><span>用 Prompt 2 改样式并再次运行</span></div><div class="check"><i></i><span>用 Prompt 3 加速度机制并再次运行</span></div><div class="check"><i></i><span>请 AI 解释代码，自己说出移动逻辑在哪</span></div><div class="check"><i></i><span>运行 git init、git add、git commit</span></div><div class="check"><i></i><span>提交三个写明用户与问题的选题</span></div></div><div class="slide-foot"><span>操作卡 · 可打印或导出 PDF</span><span>学生版</span></div></section>
-<section class="slide" data-title="课堂应急预案"><div class="kicker">教师用 · 课堂应急预案</div><h2 class="title">常见课堂情况及处理方式。</h2><div class="cols"><article class="card"><h3>演示期间模型响应中断</h3><p>切换提前录制、不超过 60 秒的演示片段。</p></article><article class="card"><h3>学生没装好 TRAE</h3><p>两人一组，助教集中处理环境，课堂主线继续。</p></article><article class="card"><h3>Windows 缺少 Git</h3><p>先复制文件夹作临时备份，课后补装 Git 并补交记录。</p></article><article class="card"><h3>学生已会编程</h3><p>加码双人对战或难度曲线，邀请其做短演示与同伴支持。</p></article><article class="card"><h3>时间不够，游戏未完成</h3><p>将版本管理练习布置为课后任务，课堂优先完成程序运行与功能修改。</p></article><article class="card"><h3>被问与前端课的区别</h3><p>强调快速把想法跑起来，同时理解它为什么能运行。</p></article></div><div class="slide-foot"><span>教师用 · 课堂组织与问题处理</span><span>应急卡</span></div></section>
+git log --oneline</pre></div></div></div><div class="slide-foot"><span>工程实践 · 截图 06</span><span>23</span></div></section>
+
+<section class="slide" data-title="课堂验收与课后选题"><h2 class="title">课堂验收与课后选题</h2><div class="figrow rev"><figure class="figbox cover"><img src="assets/photos/student-presenting.jpg" alt="学生讲解自己的选题"><figcaption><b>实拍</b>把自己的选题讲给同学听，再收回反馈。</figcaption></figure><div class="notes"><div class="note"><b>下课验收</b><p>可运行的贪吃蛇；Git 有一条 commit；提交三个选题方向。</p></div><div class="note"><b>下节课预告</b><p>从自己能玩到别人能用：完成立项卡、原型与仓库骨架。</p></div><div class="prompt" style="margin-top:0"><div class="prompt-head"><span>选题卡 · 每人提交 3 条</span><button class="copy" data-copy>复制选题模板</button></div><pre>我想做一个【什么】，给【谁】用，解决【什么问题】。
+它需要【文本 / 图片 / 语音 / 工具调用】能力。</pre></div><div class="note"><b>选题示例</b><p>实验报告格式整理；社团活动报名与海报生成；错题拍照整理成复习清单。</p></div></div></div><div class="slide-foot"><span>课堂环节 08 · 作业与下节课衔接</span><span>22</span></div></section>
+
+<section class="slide" data-title="学生操作卡"><h2 class="title">课堂实践操作清单</h2><div class="figrow rev"><figure class="figbox"><img src="assets/trae/step-08-after.png" alt="完成后的贪吃蛇界面"><figcaption><b>完成的样子</b>能玩、好看，还能发给同学。</figcaption></figure><div class="notes"><div class="checklist one" style="margin-top:0"><div class="check"><i></i><span>确认 TRAE 已登录，打开 vibe-day1 并信任文件夹</span></div><div class="check"><i></i><span>发送 Prompt 1，应用生成的 index.html</span></div><div class="check"><i></i><span>浏览器运行，检查方向、计分、碰撞与重开</span></div><div class="check"><i></i><span>用 Prompt 2 改样式并再次运行</span></div><div class="check"><i></i><span>用 Prompt 3 加速度机制并再次运行</span></div><div class="check"><i></i><span>请 AI 解释代码，自己说出移动逻辑在哪</span></div><div class="check"><i></i><span>运行 git init、git add、git commit</span></div><div class="check"><i></i><span>提交三个写明用户与问题的选题</span></div></div></div></div><div class="slide-foot"><span>操作卡 · 可打印或导出 PDF</span><span>23</span></div></section>
+
+<section class="slide" data-title="课堂应急预案"><h2 class="title">常见课堂情况及处理方式</h2><p class="lead">课堂最怕的不是出错，而是没有预案。下面六种情况，提前想好怎么接。</p><div class="figrow rev"><figure class="figbox cover"><img src="assets/photos/teacher-student.jpg" alt="教师与学生一起看电脑"><figcaption><b>实拍</b>助教集中处理环境，课堂主线继续。</figcaption></figure><div class="notes tight"><div class="note"><b>演示期间模型响应中断</b><p>切换提前录制、不超过 60 秒的演示片段。</p></div><div class="note"><b>学生没装好 TRAE</b><p>两人一组，助教集中处理环境，课堂主线继续。</p></div><div class="note"><b>Windows 缺少 Git</b><p>先复制文件夹作临时备份，课后补装 Git 并补交记录。</p></div><div class="note"><b>学生已会编程</b><p>加码双人对战或难度曲线，邀请其做短演示与同伴支持。</p></div><div class="note"><b>时间不够，游戏未完成</b><p>版本管理练习改为课后任务，课堂优先完成运行与修改。</p></div><div class="note"><b>被问与前端课的区别</b><p>强调快速把想法跑起来，同时理解它为什么能运行。</p></div></div></div><div class="slide-foot"><span>教师用 · 课堂组织与问题处理</span><span>24</span></div></section>
 </main>
-<footer class="bottom"><button class="navbtn" id="prevBtn" aria-label="上一页">←</button><div class="progress"><i id="progressFill"></i></div><span class="pagecount" id="pageCount">01 / 12</span><span class="hint">方向键翻页 · O 目录 · F 演示</span><button class="navbtn" id="nextBtn" aria-label="下一页">→</button></footer></div>
-<aside class="overview" id="overview"><div class="ov-head"><div><div class="kicker">幻灯片目录</div><h2 style="font:600 28px var(--serif);margin:8px 0">课堂目录</h2></div><span class="spacer"></span><button class="topbtn" id="closeOverview">关闭 ×</button></div><div class="ov-grid" id="ovGrid"></div></aside><div class="toast" id="toast">已复制到剪贴板</div>
+<footer class="bottom"><button class="navbtn" id="prevBtn" aria-label="上一页">←</button><div class="progress"><i id="progressFill"></i></div><span class="pagecount" id="pageCount">01 / 26</span><span class="hint">方向键翻页 · O 目录 · F 演示</span><button class="navbtn" id="nextBtn" aria-label="下一页">→</button></footer></div>
+<aside class="overview" id="overview"><div class="ov-head"><div><div class="kicker">幻灯片目录</div><h2 style="font:700 26px var(--sans);margin:8px 0;color:var(--ink)">课堂目录</h2></div><span class="spacer"></span><button class="topbtn" id="closeOverview">关闭 ×</button></div><div class="ov-grid" id="ovGrid"></div></aside><div class="toast" id="toast">已复制到剪贴板</div>
 <script>
 (function(){
   const slides=Array.from(document.querySelectorAll('.slide'));
@@ -69,7 +442,7 @@ git log --oneline</pre></div><div class="shot-single" style="max-height:190px"><
     const button=document.createElement('button');
     button.className='thumb';
     button.innerHTML='<b>'+String(index+1).padStart(2,'0')+'</b><span>'+slide.dataset.title+'</span><small>TRAE 实践课 · 第一讲</small>';
-    const footer=slide.querySelector('.slide-foot span:last-child');if(footer&&/^\d{2} — \d{2}$/.test(footer.textContent))footer.textContent=String(index+1).padStart(2,'0')+' — '+String(total).padStart(2,'0');
+    const footer=slide.querySelector('.slide-foot span:last-child');if(footer&&!slide.classList.contains('hero'))footer.textContent=String(index+1).padStart(2,'0');
     button.addEventListener('click',()=>{show(index);overview.classList.remove('open')});grid.appendChild(button);
   });
   function show(index){current=Math.max(0,Math.min(slides.length-1,index));slides.forEach((slide,i)=>slide.classList.toggle('active',i===current));count.textContent=String(current+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');progress.style.width=((current+1)/slides.length*100)+'%';document.title=slides[current].dataset.title+' · TRAE 氛围编程实践课';history.replaceState(null,'','#slide-'+(current+1))}
@@ -79,4 +452,3 @@ git log --oneline</pre></div><div class="shot-single" style="max-height:190px"><
   let touchX=0;const stage=document.getElementById('slides');stage.addEventListener('touchstart',event=>{touchX=event.changedTouches[0].screenX},{passive:true});stage.addEventListener('touchend',event=>{const diff=event.changedTouches[0].screenX-touchX;if(Math.abs(diff)>70)show(current+(diff<0?1:-1))},{passive:true});const match=location.hash.match(/slide-(\d+)/);show(match?Number(match[1])-1:0);
 })();
 </script></body></html>
-EOF
