@@ -32,12 +32,12 @@
   - 处理：缩放
   - 来源：https://commons.wikimedia.org/wiki/File:Team_workshop.jpg
 
-- `photos/student-presenting.jpg`
-  - 原图：*Wiki Education at UC Berkeley April 2018 111*
-  - 作者：Cassidy (Wiki Ed)（Wikimedia Commons）
-  - 授权：CC BY-SA 4.0
+- `photos/instructor.jpg`
+  - 原图：*Instructor Presenting Ideas on Whiteboard*
+  - 作者：Heidy Garcia（Wikimedia Commons）
+  - 授权：CC BY 4.0
   - 处理：缩放
-  - 来源：https://commons.wikimedia.org/wiki/File:Wiki_Education_at_UC_Berkeley_April_2018_111.jpg
+  - 来源：https://commons.wikimedia.org/wiki/File:Instructor_Presenting_Ideas_on_Whiteboard.jpg
 
 - `photos/teacher-student.jpg`
   - 原图：*DVFS teacher-student*
