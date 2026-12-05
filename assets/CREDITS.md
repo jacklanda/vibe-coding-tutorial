@@ -53,10 +53,9 @@
   - 页面内商品图：*DJ headphones by Philips A5-PRO*，作者 KrypteriaIV，Wikimedia Commons，CC BY-SA 3.0（仅缩放使用）
   - 来源：https://commons.wikimedia.org/wiki/File:DJ_headphones_by_Philips_A5-PRO.jpg
 
-- `demos/portfolio.png`
-  - 为课堂演示制作的个人主页截图
-  - 页面内缩略图来自 Lorem Picsum，遵循 Unsplash License
-  - 来源：https://picsum.photos
+- `demos/blog.png`
+  - 为课堂演示制作的个人博客首页截图
+  - 页面为自制 HTML，无外部图片
 
 ## TRAE 截图
 
